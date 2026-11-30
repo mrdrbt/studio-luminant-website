@@ -146,6 +146,7 @@
       <!-- honeypot: hidden from people; bots that fill it are silently dropped by lead-intake + Formspree -->
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
+      <p class="ct-help">We use your details to answer this request, as set out in our <a href="privacy.htm">Privacy Notice</a>.</p>
       <button type="submit" class="btn-primary ct-submit">
         Send the brief
         <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path></svg>
@@ -206,7 +207,7 @@
         <div class="ct-row">
         <div class="ct-field">
           <label for="s-area">Approximate area (m²) <span class="ct-req" aria-hidden="true">*</span></label>
-          <input type="text" id="s-area" inputmode="decimal" name="area_m2" placeholder="40…" autocomplete="off" required>
+          <input type="text" id="s-area" inputmode="decimal" name="area_m2" placeholder="40…" autocomplete="off" pattern="\s*[0-9]+([.,][0-9]+)?\s*" title="Numbers only, e.g. 40" required>
         </div>
         <div class="ct-field">
           <label for="s-when">Timeline <span class="ct-req" aria-hidden="true">*</span></label>
@@ -246,6 +247,7 @@
         <!-- honeypot: hidden from people; bots that fill it are silently dropped by lead-intake + Formspree -->
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
 
+        <p class="ct-help">We use your details to answer this request, as set out in our <a href="privacy.htm">Privacy Notice</a>.</p>
         <button type="submit" class="btn-primary ct-submit">
           Request the sample box
           <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path></svg>

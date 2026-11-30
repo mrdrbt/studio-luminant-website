@@ -1331,6 +1331,12 @@ async function main() {
              buyer: data.get("buyer") ?? "", consent: $("#q-consent").checked, honeypot: data.get("_gotcha") };
   }
 
+  // Same events as contact.js trackLead; gtag/fbq exist only after cookie consent (consent.js).
+  function trackQuoteLead(design) {
+    if (typeof gtag === "function") gtag("event", "generate_lead", { form_type: "quote", source: `composer-quote:${design}`, design });
+    if (typeof fbq === "function") fbq("track", "Lead");
+  }
+
   async function submitQuote(e) {
     e.preventDefault();
     if (ui.quoteBusy) return;                              // a double tap sends one request
@@ -1353,6 +1359,7 @@ async function main() {
     $("#q-submit").removeAttribute("aria-disabled");
     if (res.ok) {
       ui.quoteSentTo = cleanQuote(fields).email;
+      trackQuoteLead(ui.state.comp.design);
       renderQuote(ui.quoteQ);
       $("#q-done").focus({ preventScroll: true });
       announce(tx("quote_done_head"));
