@@ -1677,7 +1677,7 @@
     "alt": "Salınan dikey pilelerden oluşan rölyef duvar, yalama ışık altında",
     "object_alt": "Sonado paneli, eğik açıdan",
     "object_cap": "Tek panel, eğik görünüş",
-    "strip_alt": null,
+    "strip_alt": "Sonado panellerinden oluşan bir duvar şeridi, konsept",
     "title": "Sonado: Salınan Pileli Rölyef Duvar Paneli | Studio Luminant",
     "meta": "Beş pileden bir yüzey: her pile panel boyunca salınır, keskin bir kenarla biter. 600 × 600 mm'lik paneller kenar kenara dizilir, pileler kesintisiz sürer.",
     "sections": [
@@ -1725,7 +1725,7 @@
     "alt": "Cast relief wall of swaying vertical pleats, in raking light",
     "object_alt": "Sonado panel, oblique view",
     "object_cap": "Single panel, oblique view",
-    "strip_alt": null,
+    "strip_alt": "Wall strip laid in Sonado panels, concept",
     "title": "Sonado: Swaying Pleat Relief Wall Panel | Studio Luminant",
     "meta": "Five pleats to a panel, each swaying along its height and ending in a crisp edge. 600 × 600 mm panels laid edge to edge, the pleats running on unbroken.",
     "sections": [
