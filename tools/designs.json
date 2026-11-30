@@ -486,7 +486,7 @@
    "layout": "panel",
    "tr": {
     "name": "Fugato",
-    "lede": "Oluklar ve düz bantlardan bir profil çizdik ve onu iki kalıba böldük. 600 × 400 mm'lik plakalar sıra sıra, her sırada kaydırılarak dizilir; her plaka iki yönde de takılabildiği için aynı profil duvarda hiç aynı sırayla tekrar etmez.",
+    "lede": "Oluklar ve düz bantlardan bir profil çizdik ve onu iki kalıba böldük. 600 × 400 mm'lik plakalar sıra sıra, her sırada kaydırılarak dizilir. Her plaka iki yönde de takılabildiği için iki kalıptan dört farklı plaka çıkar; duvarın ritmini bu dördünün sırası belirler.",
     "size": "600 × 400 mm (plaka)",
     "depth": "40 mm",
     "layout": "İki kalıp, kaydırmalı sıralar",
@@ -501,7 +501,7 @@
       "h": "Desen",
       "p": [
        "Füg, bir ezginin farklı seslerde, farklı anlarda yeniden girdiği bir yazım biçimidir. Fugato'da ezgi bir profildir; dikey oluklarla aralarındaki düz bantlardan oluşur. Profil iki kalıba bölünmüştür ve her kalıp, oluklarla bantları farklı genişliklerde taşır.",
-       "Plakalar dizilirken her biri olduğu gibi ya da 180 derece çevrilerek takılabilir. Böylece iki kalıptan dört farklı plaka çıkar ve duvarda aynı dizi kolay kolay yinelenmez."
+       "Plakalar dizilirken her biri olduğu gibi ya da 180 derece çevrilerek takılabilir. Böylece iki kalıptan dört farklı plaka çıkar ve duvardaki dizi, bu dördünün hangi sırayla takıldığına göre değişir."
       ]
      },
      {
@@ -534,7 +534,7 @@
    },
    "en": {
     "name": "Fugato",
-    "lede": "We drew a profile of coves and flat bands and divided it across two moulds. The 600 × 400 mm plates are laid in courses, each course shifted from the last, and every plate can go either way up, so the same sequence almost never repeats on the wall.",
+    "lede": "We drew a profile of coves and flat bands and divided it across two moulds. The 600 × 400 mm plates are laid in courses, each course shifted from the last. Every plate can go either way up, so the two moulds give four different plates, and the order of those four sets the rhythm of the wall.",
     "size": "600 × 400 mm (plate)",
     "depth": "40 mm",
     "layout": "Two moulds, staggered courses",
@@ -549,7 +549,7 @@
       "h": "The pattern",
       "p": [
        "In a fugue, one melody enters again and again, in different voices and at different moments. In Fugato the melody is a profile: upright coves with flat bands between them. The profile is divided across two moulds, and each mould carries its coves and bands at different widths.",
-       "Each plate can be laid as cast or turned through 180 degrees, so the two moulds give four different plates, and a run of them rarely repeats on the wall."
+       "Each plate can be laid as cast or turned through 180 degrees, so the two moulds give four different plates, and the run on the wall changes with the order they are laid in."
       ]
      },
      {
