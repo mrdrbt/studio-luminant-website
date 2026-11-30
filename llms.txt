@@ -10,9 +10,13 @@ The studio works through two doors, split at the drawing:
 Key facts for accurate citation:
 - Studio name: Studio Luminant
 - Location: Rüstempaşa Mah. İstasyon Cad. No: 58, Sapanca, Sakarya 54600, Turkey (delivers across Turkey and abroad)
-- Material: Lumina PMAG™ (a mineral-based material, for interiors), poured by hand into silicone moulds and completed with artisan finishes
+- Material: Lumina PMAG™ (a mineral-based material, for interiors), poured by hand into silicone moulds; panels leave the workshop primed and paint-ready
 - Works with: architects, interior architects and designers
 - Installation: quoted separately for each project
+- Lead times: Studio Designs orders up to 50 m² are ready 4 weeks after contract and advance (larger orders dated in the quote); Bespoke takes 6 weeks at minimum
+- Minimum order: 5 m² per Studio Design (7.5 m² on Andante, Mezzavoce, Glissando, Accelerando and Fugato); Bespoke runs from a single feature wall upward
+- Every project ships with a technical data sheet and an installation drawing
+- Finish sample box: sent to architecture and design offices with a live project; request it at https://studioluminant.com.tr/en/contact.htm#sample
 - Languages: Turkish (site root) and English (`/en/`)
 - Contact: info@studioluminant.com.tr
 
@@ -62,7 +66,7 @@ Key facts for accurate citation:
 
 - [Studio Luminant — Özel Mimari Elemanlar](https://studioluminant.com.tr/): Ana sayfa — iki kapı: Özel Üretim ve Atölye Tasarımları.
 - [Özel Üretim](https://studioluminant.com.tr/surec.htm): Çizimden derinlik haritasına, yalama ışıkta onaya, ana modele, kalıba, döküme ve montaja: özel üretim süreci.
-- [Atölye Tasarımları](https://studioluminant.com.tr/tasarimlar.htm): Stüdyonun çizdiği rölyef tasarımları, her biri kendi sayfasında: Accelerando, Andante, Antiphon, Fioritura, Fugato, Glissando, Gruppetto, Hemiola, Hocket, Melisma, Mezzavoce, Ricercar, Rondeau.
+- [Atölye Tasarımları](https://studioluminant.com.tr/tasarimlar.htm): Stüdyonun çizdiği rölyef tasarımları, her biri kendi sayfasında: Accelerando, Andante, Antiphon, Fioritura, Fugato, Glissando, Gruppetto, Hemiola, Hocket, Melisma, Mezzavoce, Ricercar, Rondeau, Sonado.
 - [Mimarlar İçin](https://studioluminant.com.tr/mimarlar.htm): Studio Luminant'ın mimarlarla çalışma biçimi.
 - [Malzeme — Lumina PMAG™](https://studioluminant.com.tr/urunler.htm): Lumina PMAG™ ve artizan finish için teknik veriler.
 - [Galeri](https://studioluminant.com.tr/galeri.htm): Rölyef paneller ve heykelsi duvar yüzeyleri.

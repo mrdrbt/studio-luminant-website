@@ -317,6 +317,11 @@ nav.scrolled .nav-logo-img { height: 19px; }
   text-decoration: none; transition: color 0.3s;
 }
 .nav-lang:hover { color: var(--ink); }
+.nav-sample {
+  display: none;
+  color: var(--ink); font-size: 13px; letter-spacing: 0.04em;
+  text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--accent);
+}
 
 /* ─── SECTION BASE ──────────────────── */
 section { position: relative; z-index: 2; }
@@ -553,6 +558,7 @@ summary:focus-visible,
   .nav-hamburger { display: flex; }
   .nav-cta { display: none; }
   .nav-lang { display: none; }
+  .nav-sample { display: inline; }
   .section-inner { padding: 0 32px; }
   .footer-top { grid-template-columns: 1fr; gap: 48px; }
   .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }

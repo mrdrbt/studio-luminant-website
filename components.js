@@ -84,6 +84,7 @@ function pictureTag(src, alt, sizes, opts) {
       ctaStudio: 'Duvar yerleşimi isteyin', // DEC-02 Q2 ruled 2026-10-23
       tagline: 'Döküm rölyef duvarlar · Sapanca',
       footerCtaTitle: 'Yeni proje',
+      sample: 'Numune',             // mobile header: the sample box, the early-stage ask (AI visitor audit 2026-11-30)
       about: 'Hakkımızda'
     },
     en: {
@@ -96,6 +97,7 @@ function pictureTag(src, alt, sizes, opts) {
       ctaStudio: 'Request a wall layout', // DEC-02 Q2 ruled 2026-10-23
       tagline: 'Cast relief walls · Sapanca',
       footerCtaTitle: 'Start a project',
+      sample: 'Samples',
       about: 'About'
     }
   };
@@ -185,6 +187,7 @@ function pictureTag(src, alt, sizes, opts) {
   </ul>
   <div class="nav-right">
     ${hasTwin ? `<a href="${langUrl}" class="nav-lang" hreflang="${lang === 'tr' ? 'en' : 'tr'}" lang="${lang === 'tr' ? 'en' : 'tr'}">${navLinks.langLabel}</a>` : ''}
+    <a href="${contactHref}#${lang === 'tr' ? 'numune' : 'sample'}" class="nav-sample">${L.sample}</a>
     <button class="nav-hamburger" aria-label="${navLinks.hamburgerOpen}" aria-expanded="false" aria-controls="mobileMenu">
       <span></span>
     </button>

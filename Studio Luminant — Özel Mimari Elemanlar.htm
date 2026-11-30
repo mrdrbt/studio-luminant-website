@@ -23,7 +23,7 @@
 <meta name="twitter:image" content="https://studioluminant.com.tr/images/studio-luminant-og-image.jpg">
 <link rel="preload" href="fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="shared.css?v=c3883dac">
+<link rel="stylesheet" href="shared.css?v=36d5cadb">
 <link rel="preload" as="image" href="assets/relief/093-fugato-hero/poster-1680.jpg" imagesrcset="assets/relief/093-fugato-hero/poster-640.jpg 640w, assets/relief/093-fugato-hero/poster-840.jpg 840w, assets/relief/093-fugato-hero/poster-960.jpg 960w, assets/relief/093-fugato-hero/poster-1080.jpg 1080w, assets/relief/093-fugato-hero/poster-1680.jpg 1680w" imagesizes="(orientation: portrait) 149vw, max(80vw, 140vh)" fetchpriority="high">
 
 <style>
@@ -96,6 +96,11 @@
   .hero-ctas {
     display: flex; align-items: center; gap: 32px;
   }
+  .hero-facts {
+    margin-top: 28px; max-width: 520px;
+    font-size: 12px; font-weight: 400; line-height: 1.7;
+    letter-spacing: 0.02em; color: var(--ink-2);
+  }
 
   .btn-ghost {
     display: inline-flex; align-items: center; gap: 10px;
@@ -124,6 +129,7 @@
     .hero-eyebrow { margin-bottom: 20px; }
     .hero-headline { font-size: min(14.4vw, 96px); }
     .hero-sub { order: 1; margin: 28px 0 0; }   /* headline and button share the first screen with the cookie bar */
+    .hero-facts { order: 2; margin-top: 20px; }
   }
 
   /* ─── STRATEGY ──────────────────────── */
@@ -640,6 +646,7 @@
     "addressCountry": "TR"
   },
   "email": "info@studioluminant.com.tr",
+  "areaServed": ["TR", "Worldwide"],
   "sameAs": [
     "https://www.instagram.com/studio_luminant",
     "https://www.linkedin.com/company/studioluminant"
@@ -726,13 +733,14 @@
           <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
         </svg>
       </a>
-      <a href="tasarimlar.htm" class="btn-ghost">
-        Atölye Tasarımları
+      <a href="iletisim.htm#numune" class="btn-ghost">
+        Numune kutusu isteyin
         <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 7h12M7 1l6 6-6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"></path>
         </svg>
       </a>
     </div>
+    <p class="hero-facts">Sapanca atölyesi · Türkiye ve yurt dışındaki projeler · Atölye Tasarımları 4 haftada (50&nbsp;m²’ye kadar), Özel Üretim en az 6 haftada · Her projeye teknik veri sayfası ve montaj&nbsp;çizimi</p>
   </div>
 
 </section>
@@ -1204,7 +1212,7 @@
 </script>
 <script src="relief-light.js?v=121eba6b" defer></script>
 <script src="shared.js?v=daf48f34"></script>
-<script src="components.js?v=addf3a35"></script>
+<script src="components.js?v=51421f0d"></script>
 
 <script src="consent.js?v=c65ea30c"></script>
 </body>
