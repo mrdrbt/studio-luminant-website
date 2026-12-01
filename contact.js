@@ -28,7 +28,7 @@
     });
   }
 
-  // lead-intake has no design, drawing_link, service_line, landing_path or referrer column: carry them inside
+  // lead-intake has no design, drawing_link, service_line, landing_path, referrer or found_via column: carry them inside
   // the message so the CRM task shows them (utm_source…utm_content have their own columns).
   function leadPayload(form) {
     var data = Object.fromEntries(new FormData(form).entries());
@@ -40,7 +40,7 @@
       .map(function (k) { return k + ': ' + data[k]; }).join(' · ');
     if (gate) data.message = (data.message ? data.message + '\n\n' : '') + gate;
     if (data.design) data.message = (data.message ? data.message + '\n\n' : '') + 'Design: ' + data.design;
-    var meta = ['service_line', 'landing_path', 'referrer'].filter(function (k) { return data[k]; })
+    var meta = ['service_line', 'landing_path', 'referrer', 'found_via'].filter(function (k) { return data[k]; })
       .map(function (k) { return k + ': ' + data[k]; }).join(' · ');
     if (meta) data.message = (data.message ? data.message + '\n\n' : '') + '[' + meta + ']';
     return data;
