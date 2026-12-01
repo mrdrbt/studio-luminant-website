@@ -141,6 +141,20 @@
         <p class="ct-help" id="p-link-help">Bu form üzerinden dosya yüklenemiyor. Paylaşım bağlantısını buraya yapıştırın ya da çizimi <a href="mailto:info@studioluminant.com.tr">info@studioluminant.com.tr</a> adresine e-postayla gönderin. Büyük çizim setleri için, kullandığınız dosya aktarım servisinden aldığınız indirme bağlantısını e-postayla iletin.</p>
       </div>
 
+      <div class="ct-field">
+        <label for="p-found">Bizi nereden buldunuz? (isteğe bağlı)</label>
+        <select id="p-found" name="found_via" autocomplete="off">
+          <option value="">Seçin</option>
+          <option value="ai_assistant">AI asistanı (ChatGPT, Gemini…)</option>
+          <option value="google_search">Google araması</option>
+          <option value="instagram">Instagram</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="directory">Firma rehberi (europages vb.)</option>
+          <option value="referral">Tavsiye</option>
+          <option value="other">Diğer</option>
+        </select>
+      </div>
+
       <input type="hidden" name="_subject" value="Yeni Proje Talebi — Studio Luminant">
       <input type="hidden" name="source" value="contact-tr">
       <!-- honeypot: hidden from people; bots that fill it are silently dropped by lead-intake + Formspree -->
@@ -241,6 +255,20 @@
           <textarea id="s-message" name="message" placeholder="Tasarım, renk ya da başka bir notunuz varsa yazın…"></textarea>
         </div>
 
+        <div class="ct-field">
+          <label for="s-found">Bizi nereden buldunuz? (isteğe bağlı)</label>
+          <select id="s-found" name="found_via" autocomplete="off">
+            <option value="">Seçin</option>
+            <option value="ai_assistant">AI asistanı (ChatGPT, Gemini…)</option>
+            <option value="google_search">Google araması</option>
+            <option value="instagram">Instagram</option>
+            <option value="linkedin">LinkedIn</option>
+            <option value="directory">Firma rehberi (europages vb.)</option>
+            <option value="referral">Tavsiye</option>
+            <option value="other">Diğer</option>
+          </select>
+        </div>
+
         <input type="hidden" name="project_type" value="Numune Kutusu Talebi">
         <input type="hidden" name="source" value="contact-sample-tr">
         <input type="hidden" name="_subject" value="Numune Kutusu Talebi — İletişim Sayfası">
@@ -296,7 +324,7 @@
 
 <script src="shared.js?v=daf48f34"></script>
 <script src="components.js?v=51421f0d"></script>
-<script src="contact.js?v=2f9e61be" defer></script>
+<script src="contact.js?v=3c1d3ed3" defer></script>
 
 <script src="consent.js?v=c65ea30c"></script>
 </body>
