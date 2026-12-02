@@ -70,6 +70,7 @@ function slStep(step) {
     done.push(step);
     sessionStorage.setItem('sl_steps', JSON.stringify(done));
   } catch (e) { return; } // storage blocked: count nothing rather than count twice
+  if (step !== 'land' && window.umami) window.umami.track(step); // Umami counts the landing itself as a page view
   var a = window.slAttribution ? window.slAttribution() : {};
   fetch(SL_STEPS_URL, {
     method: 'POST',
