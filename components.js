@@ -112,6 +112,7 @@ function pictureTag(src, alt, sizes, opts) {
   // footer, the contact pages, the schema `telephone` and llms.txt. Offers still go by email only.
   const CONTACT_PHONE = '+90 545 540 30 20';
   const telHref = 'tel:+' + CONTACT_PHONE.replace(/\D/g, '');
+  let navWaHtml = '';   // the header WhatsApp link for phones, set below when the floating button is built
   if (CONTACT_PHONE) {
     const waDigits = CONTACT_PHONE.replace(/\D/g, '');
     document.querySelectorAll('[data-contact-phone]').forEach(row => {
@@ -144,10 +145,14 @@ function pictureTag(src, alt, sizes, opts) {
       fab.rel = 'noopener';
       fab.setAttribute('aria-label', waLabel);
       fab.title = waLabel;
-      fab.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">' +
+      const waSvg = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">' +
         '<path d="M12 2.75a9.25 9.25 0 0 0-7.98 13.93L2.75 21.25l4.7-1.23A9.25 9.25 0 1 0 12 2.75z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>' +
         '<path d="M9.1 7.6c-.2 0-.5 0-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.4-.1-.6.1l-.8 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.4z" fill="currentColor"/>' +
         '</svg>';
+      fab.innerHTML = waSvg;
+      // Phones (≤900px, the hamburger layout): the same link sits in the header beside Numune/Samples instead,
+      // because full-width body text runs under any bottom-corner disc (QA 2026-12-08). shared.css hides the disc there.
+      navWaHtml = `<a href="${fab.href}" class="nav-wa" target="_blank" rel="noopener" aria-label="${waLabel}" title="${waLabel}">${waSvg}</a>`;
       document.body.appendChild(fab);
 
       // Ride above the cookie bar (consent.js adds and removes #sl-consent; its settings panel changes its height).
@@ -238,6 +243,7 @@ function pictureTag(src, alt, sizes, opts) {
   <div class="nav-right">
     ${hasTwin ? `<a href="${langUrl}" class="nav-lang" hreflang="${lang === 'tr' ? 'en' : 'tr'}" lang="${lang === 'tr' ? 'en' : 'tr'}">${navLinks.langLabel}</a>` : ''}
     <a href="${contactHref}#${lang === 'tr' ? 'numune' : 'sample'}" class="nav-sample">${L.sample}</a>
+    ${navWaHtml}
     <button class="nav-hamburger" aria-label="${navLinks.hamburgerOpen}" aria-expanded="false" aria-controls="mobileMenu">
       <span></span>
     </button>
