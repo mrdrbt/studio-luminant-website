@@ -5,6 +5,9 @@
    - GA4 and the Meta Pixel must NOT be inlined in any page <head>.
      This file injects them, and only after the matching consent.
    - Anything with [data-cookie-settings] re-opens the panel.
+   - Umami (cookie-free: no cookie, no local storage, no visitor id) is
+     the one counter that loads without consent, so ad visitors who never
+     answer the banner are still counted. Empty UMAMI_ID = off.
 
    Categories: necessary (always on) · analytics · marketing
    Nothing is pre-ticked. The first layer shows Settings and Accept only
@@ -19,6 +22,8 @@
   var MAX_AGE_DAYS = 180;
   var GA4_ID = 'G-PZ0SGLKLH0';
   var META_PIXEL_ID = '1437127258139677';
+  var UMAMI_SRC = 'https://cloud.umami.is/script.js';
+  var UMAMI_ID = 'cf110c5f-1eee-4af1-87ab-ebdd2da0a1e3'; // Umami Cloud (EU) website ID; empty = not loaded
 
   var isEN = document.documentElement.lang === 'en';
 
@@ -144,6 +149,17 @@
     window.fbq('track', 'PageView');
   }
 
+  // Cookie-free, so it does not wait for consent (see header).
+  function loadUmami() {
+    if (!UMAMI_ID || isInternal()) return;
+    var s = document.createElement('script');
+    s.defer = true;
+    s.src = UMAMI_SRC;
+    s.setAttribute('data-website-id', UMAMI_ID);
+    s.setAttribute('data-domains', 'studioluminant.com.tr');
+    document.head.appendChild(s);
+  }
+
   function apply(prefs) {
     if (prefs.analytics) loadAnalytics(); else clearCookies(['_ga', '_ga_*', '_gid', '_gat*']);
     if (prefs.marketing) loadMarketing(); else clearCookies(['_fbp', 'fr']);
@@ -265,6 +281,7 @@
 
   // ─── BOOT ──────────────────────────────────────────────────
   function boot() {
+    loadUmami();
     var saved = read();
     if (saved) apply(saved); else open(null);
 

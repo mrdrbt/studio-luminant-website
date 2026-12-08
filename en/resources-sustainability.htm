@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://studioluminant.com.tr/images/studio-luminant-og-image.jpg">
 <link rel="preload" href="../fonts/cormorant-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/jost-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../shared.css?v=0bc5f865">
+<link rel="stylesheet" href="../shared.css?v=750a46c3">
 
 <style>
   :root {
@@ -198,12 +198,17 @@
   /* a11y pass */
   .bar-value, .stat-value { font-variant-numeric: tabular-nums; }
   .article-title, .article-body h2, .page-hero-headline, .article-card-title, .resource-card-title, .cta-headline, .article-cta h3 { text-wrap: balance; }
+  .article-meta { margin-top: 28px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-muted); }
+  .article-meta a { color: inherit; text-decoration: none; border-bottom: 1px solid rgba(var(--accent-rgb),0.35); transition: color 0.3s, border-color 0.3s; }
+  .article-meta a:hover { color: var(--gold); border-color: var(--gold); }
+  .article-dates { margin-top: 10px; }
+  .article-meta time { white-space: nowrap; }
 </style>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://studioluminant.com.tr/en/"}, {"@type": "ListItem", "position": 2, "name": "Sustainability & Materials", "item": "https://studioluminant.com.tr/en/resources-sustainability.htm"}]}
 </script>
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "Article", "headline": "Sustainability & Materials", "description": "Material sourcing & environmental profile of Lumina PMAG™ relief panels — data for green building specs.", "inLanguage": "en", "image": "https://studioluminant.com.tr/images/studio-luminant-og-image.jpg", "author": {"@type": "Organization", "name": "Studio Luminant", "url": "https://studioluminant.com.tr"}, "publisher": {"@type": "Organization", "name": "Studio Luminant", "logo": {"@type": "ImageObject", "url": "https://studioluminant.com.tr/images/studio-luminant-logo-512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://studioluminant.com.tr/en/resources-sustainability.htm"}}
+{"@context": "https://schema.org", "@type": "Article", "headline": "Sustainability & Materials", "description": "Material sourcing & environmental profile of Lumina PMAG™ relief panels — data for green building specs.", "inLanguage": "en", "image": "https://studioluminant.com.tr/images/studio-luminant-og-image.jpg", "datePublished": "2026-03-29", "dateModified": "2026-11-07", "author": {"@type": "Person", "@id": "https://studioluminant.com.tr/#founder", "name": "Burak Tanlak", "jobTitle": "Founder", "url": "https://studioluminant.com.tr/en/about.htm", "worksFor": {"@id": "https://studioluminant.com.tr/#organization"}}, "publisher": {"@type": "Organization", "name": "Studio Luminant", "logo": {"@type": "ImageObject", "url": "https://studioluminant.com.tr/images/studio-luminant-logo-512.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://studioluminant.com.tr/en/resources-sustainability.htm"}}
 </script>
 <script type="application/ld+json">
 {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en", "mainEntity": [{"@type": "Question", "name": "Why is material choice an environmental decision?", "acceptedAnswer": {"@type": "Answer", "text": "Every square metre of interior cladding carries an environmental footprint — from raw material extraction through manufacturing, transport, installation, service life, and eventual disposal. For architects working within BREEAM, LEED, or WELL frameworks, the material specification is one of the most direct levers available for improving the building's environmental performance. The choice is not simply between \"sustainable\" and \"unsustainable\" materials — it is about understanding the full lifecycle and making an informed trade-off."}}, {"@type": "Question", "name": "What should you include in a green specification for relief panels?", "acceptedAnswer": {"@type": "Answer", "text": "For projects targeting BREEAM, LEED, or WELL certification, include the following in your specification clause: a requirement for low-VOC paint systems (compliant with EU Directive 2004/42/CE or equivalent), a request for the manufacturer's Environmental Product Declaration (EPD) or equivalent lifecycle data, and documentation of manufacturing waste management practices."}}]}
@@ -234,6 +239,8 @@
     <p class="article-subtitle">
       The environmental profile of our architectural panel materials — sourcing and lifecycle.
     </p>
+    <div class="article-meta">By <a href="about.htm">Burak Tanlak</a>, Founder, <span translate="no">Studio Luminant</span></div>
+    <div class="article-meta article-dates">Published <time datetime="2026-03-29">29 March 2026</time> · Last updated <time datetime="2026-11-07">7 November 2026</time></div>
   </header>
 
   <!-- BODY -->
@@ -334,9 +341,9 @@
   </nav>
 </div>
 
-<script src="../shared.js?v=daf48f34"></script>
-<script src="../components.js?v=addf3a35"></script>
+<script src="../shared.js?v=a5753baf"></script>
+<script src="../components.js?v=00c60d46"></script>
 
-<script src="../consent.js?v=13b9010c"></script>
+<script src="../consent.js?v=dca4b242"></script>
 </body>
 </html>

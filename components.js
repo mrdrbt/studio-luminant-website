@@ -69,7 +69,7 @@ function pictureTag(src, alt, sizes, opts) {
 
   // ─── ORGANIZATION JSON-LD ───
   // Single-sourced as static markup in the homepage <head> (canonical brand entity, full
-  // NAP + @id; no telephone — SL is written-first) to avoid duplicate/conflicting Organization nodes. Intentionally
+  // NAP + @id + telephone) to avoid duplicate/conflicting Organization nodes. Intentionally
   // NOT injected per-page here — the brand entity only needs to exist once, on the homepage.
 
   // ─── LABELS (Two Doors Copy v1 §1–3; DEC-02 open: each label is one constant, so a ruling is a one-line change) ───
@@ -84,6 +84,7 @@ function pictureTag(src, alt, sizes, opts) {
       ctaStudio: 'Duvar yerleşimi isteyin', // DEC-02 Q2 ruled 2026-10-23
       tagline: 'Döküm rölyef duvarlar · Sapanca',
       footerCtaTitle: 'Yeni proje',
+      sample: 'Numune',             // mobile header: the sample box, the early-stage ask (AI visitor audit 2026-11-30)
       about: 'Hakkımızda'
     },
     en: {
@@ -96,6 +97,7 @@ function pictureTag(src, alt, sizes, opts) {
       ctaStudio: 'Request a wall layout', // DEC-02 Q2 ruled 2026-10-23
       tagline: 'Cast relief walls · Sapanca',
       footerCtaTitle: 'Start a project',
+      sample: 'Samples',
       about: 'About'
     }
   };
@@ -104,11 +106,12 @@ function pictureTag(src, alt, sizes, opts) {
   // The About page (AB-05) is not built yet: the footer link renders only once this is set.
   const ABOUT_HREF = { tr: 'hakkimizda.htm', en: 'about.htm' };
 
-  // DEC-12: the WhatsApp Business number goes here (international format). Empty = email only:
-  // the contact pages' [data-contact-phone] row stays hidden. Messages only (written-first contact,
-  // VAULT/02 SL_Written_First_Contact_v1.md): keep it out of the schema and llms.txt.
-  // The number lives only in the wa.me link; the page shows the word "WhatsApp" (Burak 2026-11-19, #161).
-  const CONTACT_PHONE = '+90 545 540 3020';
+  // DEC-12: SL's one number (international format), for calls and WhatsApp. Empty = email only:
+  // the contact pages' [data-contact-phone] row stays hidden and no tel: link or WhatsApp button renders.
+  // The phone ban of 2026-11-19 (#161) was lifted 2026-12-01: the number is a published channel, in the
+  // footer, the contact pages, the schema `telephone` and llms.txt. Offers still go by email only.
+  const CONTACT_PHONE = '+90 545 540 30 20';
+  const telHref = 'tel:+' + CONTACT_PHONE.replace(/\D/g, '');
   if (CONTACT_PHONE) {
     const waDigits = CONTACT_PHONE.replace(/\D/g, '');
     document.querySelectorAll('[data-contact-phone]').forEach(row => {
@@ -123,6 +126,55 @@ function pictureTag(src, alt, sizes, opts) {
       a.rel = 'noopener';
       a.hidden = false;
     });
+
+    // ─── FLOATING WHATSAPP BUTTON ───
+    // One site-wide button, bottom right. Not on the contact pages, which show their own WhatsApp row.
+    // It steps aside while another WhatsApp link (a design page's hero link), the Designs light-tray dock
+    // or the footer is on screen, and rides above the cookie bar while that is open.
+    // Taps are counted by shared.js's contact-click listener (wa.me → site_steps `contact`).
+    if (!document.querySelector('[data-contact-phone]')) {
+      const designMsg = document.querySelector('a[data-wa-msg]');
+      const waText = designMsg ? designMsg.dataset.waMsg
+        : (lang === 'tr' ? 'Merhaba, sitenizden ulaşıyorum. Bir sorum var:' : 'Hello, I found you through your website and have a question:');
+      const waLabel = lang === 'tr' ? 'WhatsApp’tan yazın' : 'Message us on WhatsApp';
+      const fab = document.createElement('a');
+      fab.className = 'wa-float';
+      fab.href = `https://wa.me/${waDigits}?text=${encodeURIComponent(waText)}`;
+      fab.target = '_blank';
+      fab.rel = 'noopener';
+      fab.setAttribute('aria-label', waLabel);
+      fab.title = waLabel;
+      fab.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">' +
+        '<path d="M12 2.75a9.25 9.25 0 0 0-7.98 13.93L2.75 21.25l4.7-1.23A9.25 9.25 0 1 0 12 2.75z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>' +
+        '<path d="M9.1 7.6c-.2 0-.5 0-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3l-1.9-.9c-.3-.1-.4-.1-.6.1l-.8 1.1c-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.2-1.4-.8-.7-1.4-1.6-1.5-1.9-.2-.3 0-.4.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.1c-.2-.5-.4-.5-.6-.5h-.4z" fill="currentColor"/>' +
+        '</svg>';
+      document.body.appendChild(fab);
+
+      // Ride above the cookie bar (consent.js adds and removes #sl-consent; its settings panel changes its height).
+      let bannerRO = null;
+      const clearConsent = () => {
+        const banner = document.getElementById('sl-consent');
+        document.documentElement.style.setProperty('--wa-consent-h', banner ? banner.offsetHeight + 'px' : '0px');
+        if (banner && !bannerRO && 'ResizeObserver' in window) {
+          bannerRO = new ResizeObserver(clearConsent);
+          bannerRO.observe(banner);
+        } else if (!banner && bannerRO) { bannerRO.disconnect(); bannerRO = null; }
+      };
+      clearConsent();
+      new MutationObserver(clearConsent).observe(document.body, { childList: true });
+
+      // Step aside while a WhatsApp link, the tray dock or the footer is on screen.
+      if ('IntersectionObserver' in window) {
+        const onScreen = new Set();
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(en => en.isIntersecting ? onScreen.add(en.target) : onScreen.delete(en.target));
+          fab.classList.toggle('is-away', onScreen.size > 0);
+        });
+        const watch = () => document.querySelectorAll('a[data-wa-msg], .tray-dock, footer').forEach(el => io.observe(el));
+        watch();
+        window.addEventListener('load', watch);   // the tray dock is built by a deferred script
+      }
+    }
   }
 
   // ─── DOOR (one primary CTA per door; Copy v1 §3) ───
@@ -185,6 +237,7 @@ function pictureTag(src, alt, sizes, opts) {
   </ul>
   <div class="nav-right">
     ${hasTwin ? `<a href="${langUrl}" class="nav-lang" hreflang="${lang === 'tr' ? 'en' : 'tr'}" lang="${lang === 'tr' ? 'en' : 'tr'}">${navLinks.langLabel}</a>` : ''}
+    <a href="${contactHref}#${lang === 'tr' ? 'numune' : 'sample'}" class="nav-sample">${L.sample}</a>
     <button class="nav-hamburger" aria-label="${navLinks.hamburgerOpen}" aria-expanded="false" aria-controls="mobileMenu">
       <span></span>
     </button>
@@ -354,6 +407,7 @@ ${mobileItemsHtml}
           </svg>
         </a>
         <p>info@studioluminant.com.tr</p>
+        ${CONTACT_PHONE ? `<p><a href="${telHref}" class="footer-tel">${CONTACT_PHONE}</a></p>` : ''}
       </div>
     </div>
     <div class="footer-bottom">

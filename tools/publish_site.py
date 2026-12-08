@@ -32,7 +32,9 @@ PUBLIC_EXTS = {".avif", ".css", ".htm", ".html", ".ico", ".jpeg", ".jpg", ".js",
                ".webp", ".woff2", ".xml"}
 INTERNAL_EXTS = {".json", ".md", ".py", ".toml"}
 # Named exceptions to the extension lists: relief-light.js fetches manifest.json at runtime.
-PUBLIC_NAMES = {"llms.txt", "manifest.json", "robots.txt"}
+# IndexNow key (Bing and others): its file must be served at the site root.
+INDEXNOW_KEY = "29a671482d4ce779a4336fc5b1703455"
+PUBLIC_NAMES = {"llms.txt", "manifest.json", "robots.txt", f"{INDEXNOW_KEY}.txt"}
 # tasarla/ is the Catalog Composer (tools/sync_composer.py): it fetches its config, strings and kits as .json at runtime,
 # and ships its font with the font's licence.
 COMPOSER_EXTS = {".json", ".txt", ".woff"}

@@ -10,11 +10,16 @@ The studio works through two doors, split at the drawing:
 Key facts for accurate citation:
 - Studio name: Studio Luminant
 - Location: Rüstempaşa Mah. İstasyon Cad. No: 58, Sapanca, Sakarya 54600, Turkey (delivers across Turkey and abroad)
-- Material: Lumina PMAG™ (a mineral-based material, for interiors), poured by hand into silicone moulds and completed with artisan finishes
+- Material: Lumina PMAG™ (a mineral-based material, for interiors), poured by hand into silicone moulds; panels leave the workshop primed and paint-ready
 - Works with: architects, interior architects and designers
 - Installation: quoted separately for each project
+- Lead times: Studio Designs orders up to 50 m² are ready 4 weeks after contract and advance (larger orders dated in the quote); Bespoke takes 6 weeks at minimum
+- Minimum order: 5 m² per Studio Design (7.5 m² on Andante, Mezzavoce, Glissando, Accelerando and Fugato); Bespoke runs from a single feature wall upward
+- Every project ships with a technical data sheet and an installation drawing
+- Finish sample box: sent to architecture and design offices with a live project; request it at https://studioluminant.com.tr/en/contact.htm#sample
 - Languages: Turkish (site root) and English (`/en/`)
 - Contact: info@studioluminant.com.tr
+- Phone and WhatsApp: +90 545 540 30 20
 
 ## Core pages (English)
 
@@ -46,6 +51,7 @@ Key facts for accurate citation:
 - [What Is an Architectural Relief Panel?](https://studioluminant.com.tr/en/what-is-an-architectural-relief-panel.htm): Definition, uses, materials and how an architect orders one.
 - [What Are Sculptural Cast Wall Panels?](https://studioluminant.com.tr/en/what-are-sculptural-cast-wall-panels.htm): What the term means and whose drawing a panel is cast from.
 - [How to Specify Custom Cast Wall Panels](https://studioluminant.com.tr/en/how-to-specify-custom-cast-wall-panels.htm): End-to-end specifier's guide — brief, material, sample, format, technical data sheet and installation drawing, fixing, lead time, installation.
+- [Choosing a Bespoke Cast Relief Panel Maker](https://studioluminant.com.tr/en/bespoke-cast-relief-panels-how-to-choose.htm): Eight questions to put to any maker of bespoke cast relief wall panels in Europe and the Middle East, Armourcoat or an alternative, and where Studio Luminant fits.
 - [GRG vs GRC for Interior Surfaces](https://studioluminant.com.tr/en/grg-vs-grc-interior-surfaces.htm): How the two compare for interior relief work.
 - [The Hotel Lobby Feature Wall](https://studioluminant.com.tr/en/hotel-lobby-feature-wall.htm): Specifying the wall behind reception in cast relief: viewing distance, depth, raking light, joints, finish and lead time.
 - [Journal](https://studioluminant.com.tr/en/journal.htm): Guides for architects specifying relief and cast wall panels.
@@ -55,14 +61,14 @@ Key facts for accurate citation:
 - [Specification Guide](https://studioluminant.com.tr/en/resources-specification-guide.htm): Tolerances, fixing systems, substrate interfaces and tender-document content.
 - [Weight & Structural Guide](https://studioluminant.com.tr/en/resources-weight-structural.htm): Panel weight per m², substrate load capacities and structural interface details.
 - [Lead Times & Project Planning](https://studioluminant.com.tr/en/resources-lead-times.htm): Typical lead times from design engagement to site delivery.
-- [Artisan Finishes & Colour](https://studioluminant.com.tr/en/resources-finishes.htm): Artisan finishes and custom colour matching.
+- [Surface & Colour](https://studioluminant.com.tr/en/resources-finishes.htm): The paint-ready surface, paint systems and colour specification.
 - [Sustainability & Materials](https://studioluminant.com.tr/en/resources-sustainability.htm): Material sourcing and environmental profile.
 
 ## Ana sayfalar (Türkçe)
 
 - [Studio Luminant — Özel Mimari Elemanlar](https://studioluminant.com.tr/): Ana sayfa — iki kapı: Özel Üretim ve Atölye Tasarımları.
 - [Özel Üretim](https://studioluminant.com.tr/surec.htm): Çizimden derinlik haritasına, yalama ışıkta onaya, ana modele, kalıba, döküme ve montaja: özel üretim süreci.
-- [Atölye Tasarımları](https://studioluminant.com.tr/tasarimlar.htm): Stüdyonun çizdiği rölyef tasarımları, her biri kendi sayfasında: Accelerando, Andante, Antiphon, Fioritura, Fugato, Glissando, Gruppetto, Hemiola, Hocket, Melisma, Mezzavoce, Ricercar, Rondeau.
+- [Atölye Tasarımları](https://studioluminant.com.tr/tasarimlar.htm): Stüdyonun çizdiği rölyef tasarımları, her biri kendi sayfasında: Accelerando, Andante, Antiphon, Fioritura, Fugato, Glissando, Gruppetto, Hemiola, Hocket, Melisma, Mezzavoce, Ricercar, Rondeau, Sonado.
 - [Mimarlar İçin](https://studioluminant.com.tr/mimarlar.htm): Studio Luminant'ın mimarlarla çalışma biçimi.
 - [Malzeme — Lumina PMAG™](https://studioluminant.com.tr/urunler.htm): Lumina PMAG™ ve artizan finish için teknik veriler.
 - [Galeri](https://studioluminant.com.tr/galeri.htm): Rölyef paneller ve heykelsi duvar yüzeyleri.

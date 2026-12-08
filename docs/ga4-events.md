@@ -57,15 +57,15 @@ labels (`geometric` is labelled "Lounge & Bar" on `en/gallery.htm`) — report o
 
 ## `generate_lead` — a lead reaches lead-intake
 
-Fired on successful lead-intake POSTs (contact, sample box, specifier kit); see
-`contact.js` and the kit pages' inline script. Since WB-08 (2026-10) every lead
+Fired on successful lead-intake POSTs (contact, sample box, specifier kit, composer
+price request); see `contact.js`, `tasarla/app.js` (`trackQuoteLead`) and the kit pages' inline script. Since WB-08 (2026-10) every lead
 also carries the session's attribution, collected by `shared.js`
 (`slAttribution()`, sessionStorage key `sl_attr`) and sent in the lead payload,
 in the Formspree copy (hidden inputs) and in this event:
 
 | Param | Example | Meaning |
 |---|---|---|
-| `form_type` | `project` / `sample` | contact page forms only |
+| `form_type` | `project` / `sample` / `quote` | contact page forms; `quote` = the `/tasarla/` composer price request (source `composer-quote:<design>`, `design` = the design code, e.g. `ANT`; no attribution params) |
 | `source` | `contact-tr` | the form's hidden `source` |
 | `design` | `andante` | contact page forms only, when a design is chosen: the slug from the optional design select (prefilled by `?design=<slug>` on the design pages' enquiry links). Absent when none. The slug is also appended to the lead's message as `Design: <slug>` (lead-intake has no design column) and sent as the `design` field in the Formspree copy. |
 | `lead_magnet` / `firm` | `specifier-kit` | kit pages only (unchanged) |
