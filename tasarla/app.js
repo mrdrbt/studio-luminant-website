@@ -1336,6 +1336,7 @@ async function main() {
     if (typeof gtag === "function") gtag("event", "generate_lead", { form_type: "quote", source: `composer-quote:${design}`, design });
     if (typeof fbq === "function") fbq("track", "Lead");
     if (window.umami) window.umami.track("lead", { form_type: "quote", design }); // cookie-free, loaded by consent.js
+    if (window.slStep) window.slStep("lead"); // site_steps funnel count (steps.js)
   }
 
   async function submitQuote(e) {

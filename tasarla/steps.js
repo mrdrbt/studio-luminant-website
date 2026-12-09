@@ -1,0 +1,74 @@
+// steps.js -- the cookie-free funnel counter for the designer (Supabase site_steps, migration 010/011).
+// The designer does not load ../shared.js, so this repeats its two blocks: the `sl_attr` first-touch attribution and slStep().
+// Same sessionStorage keys (sl_attr, sl_steps), endpoint, key, is_test rule and sl_internal skip, so a visitor who moves to
+// a normal page keeps one attribution and is never counted twice. Keep in step with shared.js if either changes.
+// Steps here: land / page2, engaged (15 s visible), contact (WhatsApp or tel tap), lead (app.js calls window.slStep('lead')).
+// No form_start: on the designer a focus only means playing with the tool.
+(function () {
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  function slPath(p) { try { return decodeURIComponent(p); } catch (e) { return p; } }
+
+  var store;
+  try { store = JSON.parse(sessionStorage.getItem('sl_attr') || 'null'); } catch (e) { store = null; }
+  var params = new URLSearchParams(location.search);
+  if (!store) {
+    store = { landing_path: slPath(location.pathname) };
+    try {
+      var ref = document.referrer ? new URL(document.referrer) : null;
+      if (ref && ref.host !== location.host) store.referrer = ref.origin + slPath(ref.pathname);
+    } catch (e) { /* malformed referrer: leave it out */ }
+  }
+  // a later campaign landing in the same session replaces the whole utm set, never mixes it
+  if (UTM_KEYS.some(function (k) { return params.get(k); })) {
+    UTM_KEYS.forEach(function (k) { var v = params.get(k); if (v) store[k] = v.slice(0, 160); else delete store[k]; });
+  }
+  try { sessionStorage.setItem('sl_attr', JSON.stringify(store)); } catch (e) { /* storage blocked */ }
+
+  if (window.slStep) return; // shared.js (or an earlier copy) already counts this page
+
+  var URL_ = 'https://mjmeqgljpyenuqorarte.supabase.co/rest/v1/rpc/log_site_step';
+  var KEY = 'sb_publishable_vCLQ5AGLhXUCRzbR-XDtxA_ds5-h_R5'; // Supabase publishable key (public by design)
+  function slStep(step) {
+    try {
+      if (localStorage.getItem('sl_internal') === '1') return;
+      var done = JSON.parse(sessionStorage.getItem('sl_steps') || '[]');
+      if (done.indexOf(step) !== -1) return;
+      done.push(step);
+      sessionStorage.setItem('sl_steps', JSON.stringify(done));
+    } catch (e) { return; } // storage blocked: count nothing rather than count twice
+    // Umami counts the landing itself; app.js already sends its own richer 'lead' event
+    if (step !== 'land' && step !== 'lead' && window.umami) window.umami.track(step);
+    fetch(URL_, {
+      method: 'POST',
+      keepalive: true,
+      headers: { 'Content-Type': 'application/json', 'apikey': KEY },
+      body: JSON.stringify({
+        p_step: step,
+        p_path: location.pathname.slice(0, 200),
+        p_utm_source: store.utm_source || null,
+        p_utm_medium: store.utm_medium || null,
+        p_utm_campaign: store.utm_campaign || null,
+        p_utm_content: store.utm_content || null,
+        p_is_test: location.hostname !== 'studioluminant.com.tr'
+      })
+    }).catch(function () {});
+  }
+  window.slStep = slStep;
+
+  var seen;
+  try { seen = JSON.parse(sessionStorage.getItem('sl_steps') || '[]'); } catch (e) { seen = []; }
+  if (seen.indexOf('land') === -1) slStep('land');
+  else if (store.landing_path !== slPath(location.pathname)) slStep('page2'); // a reload is not a second page
+
+  // engaged: 15 s with the tab visible; the timer restarts when the tab returns
+  var timer = null;
+  function arm() { if (!timer) timer = setTimeout(function () { slStep('engaged'); }, 15000); }
+  function disarm() { clearTimeout(timer); timer = null; }
+  if (!document.hidden) arm();
+  document.addEventListener('visibilitychange', function () { if (document.hidden) disarm(); else arm(); });
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (a && /^(tel:|https:\/\/(wa\.me|api\.whatsapp\.com)\/)/i.test(a.getAttribute('href'))) slStep('contact');
+  });
+})();
