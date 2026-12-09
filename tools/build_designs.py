@@ -530,18 +530,28 @@ def price_ctas(lang, d, pre):
     wa = f"<a class=\"sys-link\" data-wa-msg=\"{esc(u['wa_msg'].format(name=d[lang]['name']))}\" hidden>{u['wa']}</a>"
     if href is None:
         return layout + "\n      " + wa
-    return f"<a href=\"{href}\" class=\"btn-primary\">{u['price']}</a>" + "\n      " + wa + "\n      " + layout
+    price = f"<a href=\"{href}\" class=\"btn-primary\">{u['price']}</a>"
+    if d[lang].get("price_ask"):
+        sample = f"<a href=\"{contact_href(lang, d)}#{u['sample_anchor']}\" class=\"sys-link\">{u['idx_sample']}</a>"
+        return price + "\n      " + sample + "\n      " + wa
+    return price + "\n      " + wa + "\n      " + layout
 
 
 def door_html(lang, d):
-    u = UI[lang]
+    """The closing door. A design whose page carries "price_ask" (the paid landing test, Fugato TR, Burak 2026-12-09) opens it
+    on its own two lines and puts the price button before the layout request; the hero then pairs the price button with the
+    sample box instead of the layout request (price_ctas)."""
+    u, ask = UI[lang], d[lang].get("price_ask")
+    lines = [nb(txt(p)) for p in ask["door"]] if ask else [u["door"], u["corners"]]
+    href = composer_href(lang, d, "" if lang == "tr" else "../") if ask else None
+    price = f'<a href="{href}" class="btn-primary">{u["price"]}</a>\n      ' if href else ""
     return f"""
 <section class="sys-door" id="sys-door">
   <div class="sys-door__inner">
-    <p>{u['door']}</p>
-    <p>{u['corners']}</p>
+    <p>{lines[0]}</p>
+    <p>{lines[1]}</p>
     <div class="sys-door__links">
-      <a href="{contact_href(lang, d)}" class="sys-link">{u['cta']}</a>
+      {price}<a href="{contact_href(lang, d)}" class="sys-link">{u['cta']}</a>
       <span class="sys-door__own">{u['own']} <a href="{u['bespoke_href']}" class="sys-link">{u['bespoke']}</a></span>
     </div>
   </div>
@@ -586,8 +596,10 @@ def relief_page(data, d, lang, figs):
     field = d["layout"] == "field"
     extra = poster_preload(rel, pw, poster_sizes(d, pw, ph, 44))
     hero_attrs = f'width="{pw}" height="{ph}" fetchpriority="high" alt="{esc(c["alt"])}"'
+    # a page's own "fixing" line (Fugato TR names the rail system, 2026-12-09) wins here; its share page keeps the template line
     spec = spec_html([("size", c["size"]), ("depth", c["depth"]), ("layout", c["layout"]),
-                      ("material", u["material"]), ("finish", u["finish"]), ("fixing", fixing_of(d, u)), ("lead", u["lead"]), ("minimum", min_of(d, u))], u)
+                      ("material", u["material"]), ("finish", u["finish"]), ("fixing", c.get("fixing") or fixing_of(d, u)), ("lead", u["lead"]),
+                      ("minimum", min_of(d, u))], u)
     fig = {}
     for key, cap, alt in (("object", c.get("object_cap", u["obj_cap"]), c["object_alt"]), ("strip", u["strip_cap"], c["strip_alt"])):
         if key in figs and alt:

@@ -520,17 +520,24 @@
     "drawing_cap": "Çizim: derinlik haritası",
     "drawing_note": "Derinlik haritası, duvarın her noktasındaki derinliği gri tonlarla tarif eder.",
     "drawing_alt": "Fugato duvarının derinlik haritası: oluklu plakaların kaydırmalı sıralarının gri tonlarla çizimi",
-    "use": "Tavana kadar çıkan ve ışığı yandan alan bir duvar, Fugato'nun en güçlü okunduğu yerdir. Plakalar 400 mm yüksekliğinde, kaydırmalı sıralarla yükselir. Oluklar derin olduğu için yalama ışıkta her oluk uzun, net bir gölge düşürür ve duvar dikey gölge çizgileri olarak okunur. Işık dikleştikçe gölgeler kısalır, oluklar yumuşak bir kıvrıma döner.",
+    "use": "Tavana kadar çıkan ve ışığı yandan alan bir duvar, Fugato'nun en güçlü okunduğu yerdir. Plakalar 400 mm yüksekliğinde, kaydırmalı sıralarla yükselir.",
     "faq": [
      {
       "q": "Fugato plakalarının ölçüsü nedir, nasıl dizilir?",
-      "a": "Fugato 600 × 400 mm'lik plakalarla, 400 mm yüksekliğinde sıralar halinde kurulur. Profil iki kalıba bölünmüştür; her plaka olduğu gibi ya da 180 derece çevrilerek takılabildiği için iki kalıptan dört farklı plaka çıkar. Her sıra bir öncekine göre kaydırılır, en kısa kenar parçası 90 mm'nin altına düşmez ve tavana ulaşan son sıra yerinde kesilir. Kaydırmaların ve kesimlerin yeri yerleşim çiziminde belirlenir."
+      "a": "Plakalar 600 × 400 mm'dir. Profil iki kalıba bölünmüştür; her plaka 180 derece çevrilerek de takılabildiği için iki kalıptan dört farklı plaka çıkar. Sıralar kaydırmalı dizilir; kaydırma payları ve kesimler duvarınızın yerleşim çiziminde belirlenir."
      },
      {
       "q": "Fugato'nun rölyefi ne kadar derin?",
-      "a": "Oluklar 40 mm derinliğe iner. Plaka uçları aynı düz sırtta biter, bu yüzden her plaka komşusuyla düz bir yüzeyde, alın alına buluşur."
+      "a": "Oluklar 40 mm derinliğe iner."
      }
-    ]
+    ],
+    "fixing": "Polimer yapıştırıcı ve alt taşıyıcıyla; metal dikme ve alçıpan duvarlarda ray sistemiyle",
+    "price_ask": {
+     "door": [
+      "Duvarınızın genişliğini ve yüksekliğini girin: Fugato'nun sıralarının duvarınıza nasıl dizildiğini görür, fiyatı aynı ekrandan istersiniz.",
+      "Kolon yüzleri ve dış köşeler yerleşim çiziminde çözülür. Bir kolonu saran, köşeyi dönen ya da kavisli bir duvarı izleyen parçalar aynı motifle Özel Üretim olarak dökülür."
+     ]
+    }
    },
    "en": {
     "name": "Fugato",
