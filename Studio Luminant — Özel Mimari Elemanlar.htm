@@ -114,6 +114,8 @@
     transition: color 0.3s, border-color 0.3s;
   }
   .btn-ghost:hover { color: var(--accent); border-color: var(--accent); }
+  .btn-ghost { position: relative; }
+  .btn-ghost::after { content: ''; position: absolute; inset: -12px -4px; }  /* 20px-tall link: 24px+ tap target, layout unchanged */
   .btn-ghost svg { width: 14px; height: 14px; flex-shrink: 0; }
 
   /* phones and portrait screens: a full-width band of the field on top, copy below it in the flow */
