@@ -369,21 +369,28 @@ def spec_html(rows, u):
 
 ROOM_WIDTHS = (400, 800, 1200)  # the gallery's WebP set beside an image: <stem>-400w.webp ... and <stem>.webp at full width
 ROOM_SIZES = {"wide": "(max-width: 820px) 100vw, 92vw", "tall": "(max-width: 820px) 100vw, 50vw"}
+# library.css stacks every figure full width on a phone, in portrait or at <=820px; these are the desktop columns
+PORTRAIT = "(orientation: portrait) 100vw, (max-width: 820px) 100vw"
+FIG_SIZES = {"full": f"{PORTRAIT}, 92vw", "half": f"{PORTRAIT}, 50vw", "hero": f"{PORTRAIT}, 65vw",
+             "mould": "(orientation: portrait) 50vw, (max-width: 820px) 50vw, 25vw", "drawing": "260px"}
 
 
-def room_picture(file, alt, pre, sizes):
-    """A room render as responsive markup. A gallery image (images/<stem>.jpg) reuses the gallery's own WebP set; a WebP
-    under assets/designs/ gets one 800-wide sibling made here (never upscaled)."""
+def room_picture(file, alt, pre, sizes, attrs='loading="lazy" decoding="async"'):
+    """An image as responsive markup. A gallery image (images/<stem>.jpg) reuses the gallery's own WebP set; a WebP
+    under assets/ gets its narrower siblings (<stem>-400w/-800w/-1200w.webp) made here, never upscaled, so a phone
+    fetches a file near its own width instead of the 1536-1800px desktop render (mobile audit 2026-12-09)."""
     p = SITE / file
     w, h = Image.open(p).size
-    small = p.with_name(f"{p.stem}-800w.webp")
-    if p.suffix == ".webp" and w > 800 and not small.exists():
-        Image.open(p).convert("RGB").resize((800, round(h * 800 / w)), Image.LANCZOS).save(small, quality=82, method=6)
+    if p.suffix == ".webp":
+        for n in ROOM_WIDTHS:
+            small = p.with_name(f"{p.stem}-{n}w.webp")
+            if n < w and not small.exists():
+                Image.open(p).convert("RGB").resize((n, round(h * n / w)), Image.LANCZOS).save(small, quality=82, method=6)
     rel = lambda q: pre + q.relative_to(SITE).as_posix()
     srcs = [f"{rel(q)} {n}w" for n in ROOM_WIDTHS for q in [p.with_name(f"{p.stem}-{n}w.webp")] if n < w and q.exists()]
     if p.with_suffix(".webp").exists():
         srcs.append(f"{rel(p.with_suffix('.webp'))} {w}w")
-    img = f'<img src="{pre}{file}" width="{w}" height="{h}" loading="lazy" decoding="async" alt="{esc(alt)}"'
+    img = f'<img src="{pre}{file}" width="{w}" height="{h}" {attrs} alt="{esc(alt)}"'
     if len(srcs) < 2:
         return img + ">"
     srcset = f'srcset="{", ".join(srcs)}" sizes="{sizes}"'
@@ -433,8 +440,7 @@ def room_html(d, lang, pre):
     u, figs = UI[lang], []
     for room in rooms:
         r = room[lang]
-        w, h = Image.open(SITE / room["file"]).size
-        figs.append(f'    <figure><img src="{pre}{room["file"]}" width="{w}" height="{h}" loading="lazy" alt="{esc(r["alt"])}">'
+        figs.append(f'    <figure>{room_picture(room["file"], r["alt"], pre, FIG_SIZES["full" if len(rooms) == 1 else "half"])}'
                     f'<figcaption>{txt(r["cap"])}</figcaption></figure>')
     return f"""
 <section class="dsg-room{' dsg-room--one' if len(figs) == 1 else ''} reveal">
@@ -570,7 +576,8 @@ PHONE_POSTER = ('<script>if (window.matchMedia("(max-width: 820px), (orientation
 def relief_page(data, d, lang, figs):
     c, u = d[lang], UI[lang]
     pre = "" if lang == "tr" else "../"
-    rel = f"{pre}assets/relief/{d['asset']}/"
+    asset = f"assets/relief/{d['asset']}/"
+    rel = pre + asset
     tr_url, en_url = urls(d["slug"])
     url = tr_url if lang == "tr" else en_url
     twin = f"{pre}{en_url}" if lang == "tr" else f"../{tr_url}"
@@ -584,12 +591,12 @@ def relief_page(data, d, lang, figs):
     fig = {}
     for key, cap, alt in (("object", c.get("object_cap", u["obj_cap"]), c["object_alt"]), ("strip", u["strip_cap"], c["strip_alt"])):
         if key in figs and alt:
-            w, h = figs[key]
-            fig[key] = (f'<figure class="dsg-view dsg-view--{key} reveal"><img src="{rel}{key}.webp" width="{w}" height="{h}" loading="lazy" '
-                        f'decoding="async" alt="{esc(alt)}"><figcaption>{cap}</figcaption></figure>')
-    draw_w, draw_h = drawing_webp(SITE / "assets" / "relief" / d["asset"])
-    drawing = (f'    <figure class="sys-read__drawing"><img src="{rel}drawing.webp" width="{draw_w}" height="{draw_h}" loading="lazy" '
-               f'decoding="async" alt="{esc(c["drawing_alt"])}"><figcaption>{c["drawing_cap"]}. {txt(c["drawing_note"])}</figcaption></figure>')
+            fig[key] = (f'<figure class="dsg-view dsg-view--{key} reveal">'
+                        f'{room_picture(f"{asset}{key}.webp", alt, pre, FIG_SIZES["full" if key == "strip" else "half"])}'
+                        f'<figcaption>{cap}</figcaption></figure>')
+    drawing_webp(SITE / "assets" / "relief" / d["asset"])
+    drawing = (f'    <figure class="sys-read__drawing">{room_picture(f"{asset}drawing.webp", c["drawing_alt"], pre, FIG_SIZES["drawing"])}'
+               f'<figcaption>{c["drawing_cap"]}. {txt(c["drawing_note"])}</figcaption></figure>')
     # a portrait room takes strip and single panel beside it; otherwise the strip runs wide and the panel sits by the spec
     tall = room_tall(d)
     views = [f"  {fig[k]}" for k in (("strip", "object") if tall else ("strip",)) if k in fig]
@@ -649,13 +656,13 @@ def moulds_html(d, lang, base):
     if len(ms) < 2:
         return ""
     u, name = UI[lang], d[lang]["name"]
+    pre, lazy = ("" if lang == "tr" else "../"), 'loading="lazy"'
     figs = []
     for m in ms:
-        w, h = Image.open(SITE / "assets" / "designs" / d["asset"] / mould_file(m)).size
         alt = u["plain_alt"].format(name=name) if m.get("plain") else u["mould_alt"].format(name=name, letter=m["letter"])
         cap = u["plain"] if m.get("plain") else m["letter"]
-        figs.append(f'      <figure><img src="{base}{mould_file(m)}" width="{w}" height="{h}" loading="lazy" '
-                    f'alt="{esc(alt)}"><figcaption>{esc(cap)}</figcaption></figure>')
+        img = room_picture(f"assets/designs/{d['asset']}/{mould_file(m)}", alt, pre, FIG_SIZES["mould"], lazy)
+        figs.append(f'      <figure>{img}<figcaption>{esc(cap)}</figcaption></figure>')
     return f"""
 <section class="dsg-moulds reveal">
   <div class="dsg-moulds__head">
@@ -676,9 +683,12 @@ def study_page(data, d, lang, sizes):
     tr_url, en_url = urls(d["slug"])
     url = tr_url if lang == "tr" else en_url
     twin = f"{pre}{en_url}" if lang == "tr" else f"../{tr_url}"
-    (ww, wh), (cw, ch) = sizes["wall"], sizes["card"]
     (sw, sh), (mw, mh) = sizes["drawing"][lang]["d"], sizes["drawing"][lang]["m"]
-    extra = f'<link rel="preload" as="image" href="{base}wall.webp" fetchpriority="high">\n'
+    asset = f"assets/designs/{d['asset']}/"
+    hero = room_picture(f"{asset}wall.webp", c["wall_alt"], pre, FIG_SIZES["hero"], 'fetchpriority="high"')
+    m = re.search(r'srcset="([^"]+)" sizes="([^"]+)"', hero)
+    extra = (f'<link rel="preload" as="image" href="{base}wall.webp" imagesrcset="{m[1]}" imagesizes="{m[2]}" fetchpriority="high">\n'
+             if m else f'<link rel="preload" as="image" href="{base}wall.webp" fetchpriority="high">\n')
     spec = spec_html(study_spec(d, c, u), u)
     share = shared(d)
     og = f"assets/designs/{d['asset']}/{'og.jpg' if share else 'wall.webp'}"
@@ -696,14 +706,14 @@ def study_page(data, d, lang, sizes):
     </div>
   </div>
   <figure class="dsg-hero__img">
-    <img src="{base}wall.webp" width="{ww}" height="{wh}" fetchpriority="high" alt="{esc(c['wall_alt'])}">
+    {hero}
     <figcaption>{txt(c['wall_cap'])}</figcaption>
   </figure>
 </section>
 {wall_html(d, lang, pre)}
 <section class="dsg-close">
   <figure class="dsg-close__img reveal">
-    <img src="{base}detail.webp" width="{cw}" height="{ch}" loading="lazy" alt="{esc(c['card_alt'])}">
+    {room_picture(f"{asset}detail.webp", c["card_alt"], pre, FIG_SIZES["half"], 'loading="lazy"')}
     <figcaption>{txt(c['card_cap'])}</figcaption>
   </figure>
   <div class="dsg-close__copy reveal">
@@ -809,11 +819,15 @@ def share_shell(d, lang, og_image, body, scripts=""):
 """
 
 
+# a share view prints to PDF, so its images load eagerly (decoding async only); a phone still gets the narrow file
+SHARE_ATTRS = 'decoding="async"'
+
+
 def share_rooms(d, lang, pre):
     return "".join(
-        f'  <figure class="shr-fig"><img src="{pre}{r["file"]}" width="{w}" height="{h}" alt="{esc(r[lang]["alt"])}">'
+        f'  <figure class="shr-fig">{room_picture(r["file"], r[lang]["alt"], pre, FIG_SIZES["full"], SHARE_ATTRS)}'
         f'<figcaption>{txt(r[lang]["cap"])}</figcaption></figure>\n'
-        for r in ([d["room"]] if d.get("room") else []) + (d.get("rooms") or []) for w, h in [Image.open(SITE / r["file"]).size])
+        for r in ([d["room"]] if d.get("room") else []) + (d.get("rooms") or []))
 
 
 def share_page(d, lang, sizes):
@@ -821,12 +835,12 @@ def share_page(d, lang, sizes):
     c, u = d[lang], UI[lang]
     pre = "" if lang == "tr" else "../"
     base = f"{pre}assets/designs/{d['asset']}/"
-    (ww, wh), (cw, ch) = sizes["wall"], sizes["card"]
     (sw, sh), (mw, mh) = sizes["drawing"][lang]["d"], sizes["drawing"][lang]["m"]
     spec = spec_html(study_spec(d, c, u), u)
-    body = f"""<figure class="shr-fig"><img src="{base}wall.webp" width="{ww}" height="{wh}" alt="{esc(c['wall_alt'])}"><figcaption>{txt(c['wall_cap'])}</figcaption></figure>
+    asset = f"assets/designs/{d['asset']}/"
+    body = f"""<figure class="shr-fig">{room_picture(f"{asset}wall.webp", c["wall_alt"], pre, FIG_SIZES["full"], SHARE_ATTRS)}<figcaption>{txt(c['wall_cap'])}</figcaption></figure>
 {share_rooms(d, lang, pre)}<section class="shr-pair">
-  <figure class="shr-fig"><img src="{base}detail.webp" width="{cw}" height="{ch}" alt="{esc(c['card_alt'])}"><figcaption>{txt(c['card_cap'])}</figcaption></figure>
+  <figure class="shr-fig">{room_picture(f"{asset}detail.webp", c["card_alt"], pre, FIG_SIZES["half"], SHARE_ATTRS)}<figcaption>{txt(c['card_cap'])}</figcaption></figure>
   <div>
     <h2 class="dsg-h">{u['close_h']}</h2>
     <dl class="sys-spec">
@@ -854,25 +868,24 @@ def relief_share_page(d, lang, figs):
     room, the Library render with the spec, the wall strip and the drawing (depth map)."""
     c, u = d[lang], UI[lang]
     pre = "" if lang == "tr" else "../"
-    rel = f"{pre}assets/relief/{d['asset']}/"
+    asset = f"assets/relief/{d['asset']}/"
+    rel = pre + asset
     man = json.loads((SITE / "assets" / "relief" / d["asset"] / "manifest.json").read_text(encoding="utf-8"))
     pw, ph = man["poster"]
     field = " shr-relief--field" if d["layout"] == "field" else ""
     spec = spec_html([("size", c["size"]), ("depth", c["depth"]), ("layout", c["layout"]),
                       ("material", u["material"]), ("finish", u["finish"]), ("fixing", fixing_of(d, u)), ("lead", u["lead"]), ("minimum", min_of(d, u))], u)
-    ow, oh = figs["object"]
     strip = ""
     if "strip" in figs and c["strip_alt"]:
-        tw, th = figs["strip"]
-        strip = (f'<figure class="shr-fig"><img src="{rel}strip.webp" width="{tw}" height="{th}" alt="{esc(c["strip_alt"])}">'
+        strip = (f'<figure class="shr-fig">{room_picture(f"{asset}strip.webp", c["strip_alt"], pre, FIG_SIZES["full"], SHARE_ATTRS)}'
                  f'<figcaption>{u["strip_cap"]}</figcaption></figure>\n')
-    dw, dh = drawing_webp(SITE / "assets" / "relief" / d["asset"])
+    drawing_webp(SITE / "assets" / "relief" / d["asset"])
     poster_attrs = f'width="{pw}" height="{ph}" alt="{esc(c["alt"])}"'
     body = f"""<figure class="shr-fig shr-relief{field}"><div class="relief-light" data-relief-light="{rel}" data-input="auto">
   {poster_picture(rel, pw, poster_sizes(d, pw, ph, 82), poster_attrs)}
 </div></figure>
 {share_rooms(d, lang, pre)}<section class="shr-pair shr-pair--relief">
-  <figure class="shr-fig"><img src="{rel}object.webp" width="{ow}" height="{oh}" alt="{esc(c['object_alt'])}"><figcaption>{c.get('object_cap', u['obj_cap'])}</figcaption></figure>
+  <figure class="shr-fig">{room_picture(f"{asset}object.webp", c["object_alt"], pre, FIG_SIZES["half"], SHARE_ATTRS)}<figcaption>{c.get('object_cap', u['obj_cap'])}</figcaption></figure>
   <div>
     <dl class="sys-spec">
 {spec}
@@ -881,7 +894,7 @@ def relief_share_page(d, lang, figs):
 </section>
 {strip}<section class="shr-drawing">
   <h2 class="dsg-h">{u['drawing_h']}</h2>
-  <figure class="shr-fig shr-depth"><img src="{rel}drawing.webp" width="{dw}" height="{dh}" alt="{esc(c['drawing_alt'])}"><figcaption>{c['drawing_cap']}. {txt(c['drawing_note'])}</figcaption></figure>
+  <figure class="shr-fig shr-depth">{room_picture(f"{asset}drawing.webp", c["drawing_alt"], pre, FIG_SIZES["half"], SHARE_ATTRS)}<figcaption>{c['drawing_cap']}. {txt(c['drawing_note'])}</figcaption></figure>
 </section>
 """
     scripts = (PHONE_POSTER if d.get("poster_on_phone") else "") + f'<script src="{pre}relief-light.js" defer></script>\n'

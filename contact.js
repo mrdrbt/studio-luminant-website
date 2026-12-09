@@ -105,11 +105,15 @@
     });
   }
 
+  // The sample-box section's own id on each page; a link to it (#numune / #sample) is a sample request, not a layout request.
+  var SAMPLE_IDS = ['numune', 'sample'];
+  var sampleHash = SAMPLE_IDS.indexOf(window.location.hash.slice(1)) !== -1;
+
   // A layout request (?ask=layout, or any ?design=) lands on the Studio Designs door: swap the heading and lede, both on the page's header.
   (function () {
     var q = new URLSearchParams(window.location.search);
     var intro = document.querySelector('.ct-intro');
-    if (!intro || !intro.dataset.layoutH || !(q.get('ask') === 'layout' || q.get('design'))) return;
+    if (sampleHash || !intro || !intro.dataset.layoutH || !(q.get('ask') === 'layout' || q.get('design'))) return;
     var parts = intro.dataset.layoutH.split('|');
     var h = intro.querySelector('.ct-title');
     h.textContent = parts[0];
@@ -130,4 +134,13 @@
 
   prefillDesign();
   document.querySelectorAll('form[data-form-type]').forEach(wire);
+
+  // Arriving on #numune / #sample: the browser's own jump is lost when html's smooth scrolling meets the nav and
+  // consent bar being inserted during load, so the visitor stayed at the top. Jump once after load, instantly.
+  if (sampleHash) {
+    window.addEventListener('load', function () {
+      var target = document.getElementById(window.location.hash.slice(1));
+      if (target) target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+  }
 })();

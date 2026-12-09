@@ -93,7 +93,8 @@
     color: var(--text-muted);
     letter-spacing: 0.05em;
   }
-  .error-en a { color: var(--gold-dim); text-decoration: none; }
+  .error-en a { position: relative; color: var(--gold-dim); text-decoration: none; }
+  .error-en a::after { content: ''; position: absolute; inset: -8px -4px; }
   .error-en a:hover { color: var(--gold); }
 </style>
 </head>

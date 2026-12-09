@@ -13,6 +13,8 @@ import json
 import re
 from pathlib import Path
 
+from PIL import Image
+
 import asset_versions
 from build_designs import DOMAIN, SITE, fonts, nb, txt
 from poster_variants import picture as poster_picture
@@ -24,6 +26,23 @@ FRAMES = [  # real workshop photographs: file, width, height, object-position
     ("workshop-04-negative-positive-clean.jpg", 1152, 928, None),
     ("workshop-05-finishing.jpg", 1152, 928, None),
 ]
+# A frame wider than this gets a sibling at this width: the portrait mould-prep frame is 1800px for a 375px phone frame
+# (mobile audit 2026-12-09). The landscape frames stay whole: a 55vh phone frame crops them to ~580px wide.
+FRAME_SMALL = 1200
+
+
+def frame_small(f, w):
+    """The FRAME_SMALL-wide sibling of a workshop photo wider than that (made here once, never upscaled), else None."""
+    if w <= FRAME_SMALL:
+        return None
+    src = SITE / "img" / "workshop" / f
+    dst = src.with_name(f"{src.stem}-{FRAME_SMALL}w{src.suffix}")
+    if not dst.exists():
+        im = Image.open(src).convert("RGB")
+        im.resize((FRAME_SMALL, round(im.height * FRAME_SMALL / im.width)), Image.LANCZOS).save(dst, quality=82, optimize=True, progressive=True)
+    return dst.name
+
+
 LAYERS = ("concept", "depth", "light")
 STAGE_SIZES = "(orientation: portrait) 46svh, 50vw"
 RELIEF_SIZES = "(orientation: portrait) 64svh, 70vw"  # the live layer is 1.4x the stage (panel + wall margin)
@@ -105,8 +124,10 @@ def page(d, lang, footer):
     frames = []
     for n, ((f, w, h, pos), fr) in enumerate(zip(FRAMES, c["frames"]), 1):
         style = f' style="object-position:{pos}"' if pos else ""
+        small = frame_small(f, w)
+        srcset = f' srcset="{pre}img/workshop/{small} {FRAME_SMALL}w, {pre}img/workshop/{f} {w}w" sizes="100vw"' if small else ""
         frames.append(f'  <div class="filmstrip-frame reveal">\n'
-                      f'    <img src="{pre}img/workshop/{f}" width="{w}" height="{h}"{style} alt="{esc(fr["alt"])}" loading="lazy">\n'
+                      f'    <img src="{pre}img/workshop/{f}" width="{w}" height="{h}"{srcset}{style} alt="{esc(fr["alt"])}" loading="lazy">\n'
                       f'    <div class="filmstrip-caption"><span class="filmstrip-num">{n:02d}</span>'
                       f'<span class="filmstrip-caption-text">{pmag(txt(fr["cap"]))}</span></div>\n  </div>')
     frames = "\n".join(frames)
