@@ -581,15 +581,15 @@
     ]
    },
    "room": {
-    "file": "assets/designs/fugato/room-bar.webp",
-    "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/insitu/2026-11-06_site-signature-rooms_/fugato_bar/draws/2026-11-06_x-fugato-bar-sig_oblique38_r2_gpt_1.png",
+    "file": "assets/designs/fugato/room-restaurant.webp",
+    "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/2026-12-10_fugato_web_room/final/2026-12-10_fugato_room-restaurant.png",
     "tr": {
-     "alt": "Fugato, bar",
-     "cap": "Konsept: bar"
+     "alt": "Fugato, restoran",
+     "cap": "Konsept: restoran"
     },
     "en": {
-     "alt": "Fugato, bar",
-     "cap": "Concept: bar"
+     "alt": "Fugato, restaurant",
+     "cap": "Concept: restaurant"
     }
    }
   },
