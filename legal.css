@@ -15,7 +15,7 @@
 .back-nav { padding: 40px 0 0; }
 .back-nav a {
   display: inline-flex; align-items: center; gap: 10px;
-  font-size: 10px; letter-spacing: 0.22em;
+  font-size: 11px; letter-spacing: 0.22em;
   text-transform: uppercase; color: var(--text-muted);
   text-decoration: none; transition: color 0.3s;
 }
@@ -30,7 +30,7 @@
 }
 .legal-eyebrow {
   display: inline-flex; align-items: center; gap: 14px;
-  font-size: 10px; letter-spacing: 0.3em;
+  font-size: 11px; letter-spacing: 0.3em;
   text-transform: uppercase; color: var(--gold);
   font-weight: 400; margin-bottom: 32px;
 }
@@ -88,7 +88,7 @@
 }
 .legal-table thead th {
   text-align: left;
-  font-size: 9px; letter-spacing: 0.28em;
+  font-size: 11px; letter-spacing: 0.28em;
   text-transform: uppercase; color: var(--gold);
   font-weight: 400; padding: 14px 16px;
   border-bottom: 1px solid var(--border);
@@ -125,7 +125,7 @@
   border-radius: 0 4px 4px 0;
 }
 .legal-callout-label {
-  font-size: 9px; letter-spacing: 0.3em;
+  font-size: 11px; letter-spacing: 0.3em;
   text-transform: uppercase; color: var(--gold);
   margin-bottom: 12px; font-weight: 400;
 }
@@ -140,7 +140,7 @@
   border-top: 1px solid var(--border);
 }
 .legal-siblings a {
-  font-size: 10px; letter-spacing: 0.22em;
+  font-size: 11px; letter-spacing: 0.22em;
   text-transform: uppercase; color: var(--text-muted);
   text-decoration: none; border: 1px solid var(--border);
   padding: 12px 20px; transition: color 0.3s, border-color 0.3s;
