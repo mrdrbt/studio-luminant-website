@@ -257,6 +257,25 @@ ${mobileItemsHtml}
   ${hasTwin ? `<a href="${langUrl}" class="nav-mobile-lang" hreflang="${lang === 'tr' ? 'en' : 'tr'}" lang="${lang === 'tr' ? 'en' : 'tr'}">${navLinks.langLabel}</a>` : ''}
 </div>`;
 
+  // ─── WHATSAPP: APPEARS AFTER A PAUSE (Burak 2026-12-09) ───
+  // The disc (desktop) and the header icon (phones) wait until the visitor has paused for WA_IDLE_MS
+  // (no scroll, wheel, tap or key), then fade in once and stay. Opacity only: the header icon keeps its
+  // place while hidden, so nothing shifts. Reduced motion: shown at once, the end state.
+  const waEls = [document.querySelector('.wa-float'), document.querySelector('.nav-wa')].filter(Boolean);
+  if (waEls.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const WA_IDLE_MS = 5000;
+    const ACTIVITY = ['scroll', 'wheel', 'pointerdown', 'touchstart', 'keydown'];
+    let idleTimer;
+    const reveal = () => {
+      waEls.forEach(el => el.classList.remove('is-waiting'));
+      ACTIVITY.forEach(ev => window.removeEventListener(ev, restart));
+    };
+    const restart = () => { clearTimeout(idleTimer); idleTimer = setTimeout(reveal, WA_IDLE_MS); };
+    waEls.forEach(el => el.classList.add('is-waiting'));
+    ACTIVITY.forEach(ev => window.addEventListener(ev, restart, { passive: true }));
+    restart();
+  }
+
   // ─── ACTIVE NAV LINK ───
   document.querySelectorAll('.nav-links a, .nav-mobile-menu a').forEach(a => {
     const href = a.getAttribute('href');
