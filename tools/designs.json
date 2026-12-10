@@ -248,7 +248,21 @@
      "alt": "Andante, hotel guest room",
      "cap": "Concept: hotel guest room"
     }
-   }
+   },
+   "rooms": [
+    {
+     "file": "assets/designs/andante/room-living.webp",
+     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-12-10_andante_mj_hero/runs/hero_A/2026-12-10_x-andante-096-bench-r140455_hero_gpt_3.png",
+     "tr": {
+      "alt": "Andante, oturma odası",
+      "cap": "Konsept: oturma odası"
+     },
+     "en": {
+      "alt": "Andante, living room",
+      "cap": "Concept: living room"
+     }
+    }
+   ]
   },
   {
    "slug": "antiphon",
@@ -353,17 +367,31 @@
     ]
    },
    "room": {
-    "file": "assets/designs/antiphon/room-lobby.webp",
-    "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/insitu/2026-11-06_site-signature-rooms_/antiphon_lobby/draws/2026-11-06_x-antiphon-lobby-sig_frontal35_r2_gpt_1.png",
+    "file": "assets/designs/antiphon/room-stairhall.webp",
+    "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-12-10_antiphon_mj_hero/runs/hero/finish/antiphon_raw_1.png",
     "tr": {
-     "alt": "Antiphon, otel lobisi",
-     "cap": "Konsept: otel lobisi"
+     "alt": "Antiphon, merdiven holü",
+     "cap": "Konsept: merdiven holü"
     },
     "en": {
-     "alt": "Antiphon, hotel lobby",
-     "cap": "Concept: hotel lobby"
+     "alt": "Antiphon, stair hall",
+     "cap": "Concept: stair hall"
     }
-   }
+   },
+   "rooms": [
+    {
+     "file": "assets/designs/antiphon/room-lobby.webp",
+     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/insitu/2026-11-06_site-signature-rooms_/antiphon_lobby/draws/2026-11-06_x-antiphon-lobby-sig_frontal35_r2_gpt_1.png",
+     "tr": {
+      "alt": "Antiphon, otel lobisi",
+      "cap": "Konsept: otel lobisi"
+     },
+     "en": {
+      "alt": "Antiphon, hotel lobby",
+      "cap": "Concept: hotel lobby"
+     }
+    }
+   ]
   },
   {
    "slug": "fioritura",
@@ -478,7 +506,21 @@
      "alt": "Fioritura, spa",
      "cap": "Concept: spa"
     }
-   }
+   },
+   "rooms": [
+    {
+     "file": "assets/designs/fioritura/room-kahvehane.webp",
+     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-12-10_fioritura_mj_hero/runs/hero/final/raw_1.png",
+     "tr": {
+      "alt": "Fioritura, kahvehane",
+      "cap": "Konsept: kahvehane"
+     },
+     "en": {
+      "alt": "Fioritura, coffee house",
+      "cap": "Concept: coffee house"
+     }
+    }
+   ]
   },
   {
    "slug": "fugato",
@@ -840,6 +882,18 @@
    },
    "rooms": [
     {
+     "file": "assets/designs/gruppetto/room-bistro.webp",
+     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-12-10_gruppetto_mj_hero/runs/hero/final/2026-12-10_gruppetto_hero_n2_raw.png",
+     "tr": {
+      "alt": "Gruppetto, teras bistro",
+      "cap": "Konsept: teras bistro"
+     },
+     "en": {
+      "alt": "Gruppetto, terrace bistro",
+      "cap": "Concept: terrace bistro"
+     }
+    },
+    {
      "file": "assets/designs/gruppetto/room-cafe.webp",
      "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/2026-10-17_bench_insitu_modkits/Crest/cafe_v1/2026-10-17_x-crest-modkit-bench-rmk_hero_gpt_1.png",
      "tr": {
@@ -977,7 +1031,21 @@
      "alt": "Hocket, coffee house",
      "cap": "Concept: coffee house"
     }
-   }
+   },
+   "rooms": [
+    {
+     "file": "assets/designs/hocket/room-yoga.webp",
+     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-12-10_hocket_mj_hero/runs/hero/fin/hocket_raw_r2_3.png",
+     "tr": {
+      "alt": "Hocket, yoga stüdyosu",
+      "cap": "Konsept: yoga stüdyosu"
+     },
+     "en": {
+      "alt": "Hocket, yoga studio",
+      "cap": "Concept: yoga studio"
+     }
+    }
+   ]
   },
   {
    "slug": "melisma",
@@ -1061,6 +1129,18 @@
     }
    },
    "rooms": [
+    {
+     "file": "assets/designs/melisma/room-beauty.webp",
+     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-12-10_melisma_mj_hero/runs/hero/final/melisma_raw_2.png",
+     "tr": {
+      "alt": "Melisma, güzellik merkezi",
+      "cap": "Konsept: güzellik merkezi"
+     },
+     "en": {
+      "alt": "Melisma, beauty centre",
+      "cap": "Concept: beauty centre"
+     }
+    },
     {
      "file": "assets/designs/melisma/room-spa.webp",
      "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-26_insitu_wave2/melisma_spa/draws/2026-10-26_x-melisma-spa-w2_hero_gpt_1.png",
@@ -1236,7 +1316,21 @@
      "alt": "Mezzavoce, bar",
      "cap": "Concept: bar"
     }
-   }
+   },
+   "rooms": [
+    {
+     "file": "assets/designs/mezzavoce/room-showroom.webp",
+     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-12-10_mezzavoce_mj_hero/final/mezz_raw_2.png",
+     "tr": {
+      "alt": "Mezzavoce, showroom",
+      "cap": "Konsept: showroom"
+     },
+     "en": {
+      "alt": "Mezzavoce, showroom",
+      "cap": "Concept: showroom"
+     }
+    }
+   ]
   },
   {
    "slug": "ricercar",
@@ -1341,6 +1435,18 @@
     ]
    },
    "rooms": [
+    {
+     "file": "assets/designs/ricercar/room-bistro.webp",
+     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-12-10_ricercar_mj_hero/runs/hero/2026-12-10_x-ricercar-031-bench-r063006_hero_gpt_1.png",
+     "tr": {
+      "alt": "Ricercar, teras bistro",
+      "cap": "Konsept: teras bistro"
+     },
+     "en": {
+      "alt": "Ricercar, terrace bistro",
+      "cap": "Concept: terrace bistro"
+     }
+    },
     {
      "file": "assets/designs/ricercar/room-lobby.webp",
      "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-26_insitu_wave2/ricercar_lobby/draws/2026-10-26_x-ricercar-lobby-w2_front35_gpt_1.png",
@@ -1495,6 +1601,18 @@
    },
    "rooms": [
     {
+     "file": "assets/designs/rondeau/room-cafe-b.webp",
+     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/insitu/2026-11-06_site-signature-rooms_/rondeau_cafe/draws/2026-11-06_x-rondeau-cafe-sig_oblique28_r2_gpt_2.png",
+     "tr": {
+      "alt": "Rondeau, kafe",
+      "cap": "Konsept: kafe"
+     },
+     "en": {
+      "alt": "Rondeau, café",
+      "cap": "Concept: café"
+     }
+    },
+    {
      "file": "assets/designs/rondeau/room-cafe.webp",
      "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-26_insitu_wave2/rondeau_cafe/draws/2026-10-26_x-rondeau-cafe-w2_k1_gpt_2.png",
      "tr": {
@@ -1532,15 +1650,15 @@
     }
    ],
    "room": {
-    "file": "assets/designs/rondeau/room-cafe-b.webp",
-    "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/insitu/2026-11-06_site-signature-rooms_/rondeau_cafe/draws/2026-11-06_x-rondeau-cafe-sig_oblique28_r2_gpt_2.png",
+    "file": "assets/designs/rondeau/room-boutique.webp",
+    "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-12-10_rondeau_mj_hero/runs/hero/final/2026-12-10_rondeau_mj_hero_raw_2.png",
     "tr": {
-     "alt": "Rondeau, kafe",
-     "cap": "Konsept: kafe"
+     "alt": "Rondeau, mağaza",
+     "cap": "Konsept: mağaza"
     },
     "en": {
-     "alt": "Rondeau, café",
-     "cap": "Concept: café"
+     "alt": "Rondeau, boutique",
+     "cap": "Concept: boutique"
     }
    }
   },
