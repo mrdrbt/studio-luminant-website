@@ -941,7 +941,7 @@ def tray_cell(d, lang, pos):
     cue = f'<a class="tray-cue" href="{page}" aria-label="{esc(u["tray_cue_label"].format(name=c["name"]))}">{u["tray_cue"]}</a>'
     tag = f'<span class="tray-tag">{u["idx_tile_tag"]}</span>' if d["slug"] == INDEX_HERO[0] else ""     # the hero's wall, found again in the tray
     return f'''    <li class="tray-cell" data-slug="{d['slug']}">
-      <a class="tray-sample" href="{page}" tabindex="-1" draggable="false">
+      <a class="tray-sample" href="{page}" tabindex="-1" aria-hidden="true" draggable="false">
         <span class="tray-shadow" aria-hidden="true"></span>
         <img class="tray-poster" src="{stem}560.webp" srcset="{stem}560.webp 560w, {stem}840.webp 840w" sizes="(min-width: 1100px) 30vw, (min-width: 640px) 31vw, 47vw" width="840" height="840" {load} draggable="false" alt="{esc(u['tray_alt'].format(name=c['name']))}">{tag}
       </a>

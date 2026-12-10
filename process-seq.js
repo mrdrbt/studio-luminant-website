@@ -42,6 +42,38 @@
     if (!queued) { queued = true; window.requestAnimationFrame(update); }
   }
 
+  // Layers 1-2 ship as <noscript><img></noscript> (so no-JS readers still get the 2x2 grid) and are only fetched
+  // once their step is within half a viewport of the fold (the crossfade is ~1 viewport of scroll after that). All layers are stacked inside the viewport, so
+  // loading="lazy" alone would fetch them at load.
+  function fill(layer) {
+    var ns = layer && layer.querySelector('noscript');
+    if (!ns) return;
+    layer.innerHTML = ns.textContent;
+    request();
+  }
+  // The live relief (last layer) waits too: relief-light.js mounts it, textures and all, only on relieflight:wake.
+  function wake() {
+    if (!relief || relief.hasAttribute('data-wake')) return;
+    relief.setAttribute('data-wake', '');
+    relief.dispatchEvent(new CustomEvent('relieflight:wake'));
+  }
+  var reliefStep = relief ? steps[Array.prototype.indexOf.call(layers, relief.closest('.pseq__layer'))] : null;
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        if (e.target === reliefStep) wake();
+        fill(layers[Array.prototype.indexOf.call(steps, e.target)]);
+      });
+    }, { rootMargin: '0px 0px 50% 0px' });
+    for (var s = 1; s < steps.length; s++) if ((layers[s] && layers[s].querySelector('noscript')) || steps[s] === reliefStep) io.observe(steps[s]);
+  } else {
+    for (var k = 1; k < layers.length; k++) fill(layers[k]);
+    wake();
+  }
+  if (relief && !reliefStep) wake();   // relief not on a step: never leave it asleep
+
   window.addEventListener('scroll', request, { passive: true });
   window.addEventListener('resize', request);
   if (relief) relief.addEventListener('relieflight:ready', request);
