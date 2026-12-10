@@ -831,8 +831,10 @@ def share_shell(d, lang, og_image, body, scripts=""):
 """
 
 
-# a share view prints to PDF, so its images load eagerly (decoding async only); a phone still gets the narrow file
-SHARE_ATTRS = 'decoding="async"'
+# a share view's images below the first one load lazily (Glissando's share view took 10 s to its first image on a
+# throttled phone when all of them loaded at once, 2026-12-10); share.js loads every one before it prints to PDF
+SHARE_ATTRS = 'loading="lazy" decoding="async"'
+SHARE_HERO_ATTRS = 'fetchpriority="high" decoding="async"'
 
 
 def share_rooms(d, lang, pre):
@@ -850,7 +852,7 @@ def share_page(d, lang, sizes):
     (sw, sh), (mw, mh) = sizes["drawing"][lang]["d"], sizes["drawing"][lang]["m"]
     spec = spec_html(study_spec(d, c, u), u)
     asset = f"assets/designs/{d['asset']}/"
-    body = f"""<figure class="shr-fig">{room_picture(f"{asset}wall.webp", c["wall_alt"], pre, FIG_SIZES["full"], SHARE_ATTRS)}<figcaption>{txt(c['wall_cap'])}</figcaption></figure>
+    body = f"""<figure class="shr-fig">{room_picture(f"{asset}wall.webp", c["wall_alt"], pre, FIG_SIZES["full"], SHARE_HERO_ATTRS)}<figcaption>{txt(c['wall_cap'])}</figcaption></figure>
 {share_rooms(d, lang, pre)}<section class="shr-pair">
   <figure class="shr-fig">{room_picture(f"{asset}detail.webp", c["card_alt"], pre, FIG_SIZES["half"], SHARE_ATTRS)}<figcaption>{txt(c['card_cap'])}</figcaption></figure>
   <div>
@@ -866,7 +868,7 @@ def share_page(d, lang, sizes):
   <figure class="shr-fig">
     <picture>
       <source media="{PHONE}" srcset="{base}{drawing_file(lang, 'm')}" width="{mw}" height="{mh}">
-      <img src="{base}{drawing_file(lang, 'd')}" width="{sw}" height="{sh}" alt="{esc(c['sketch_alt'])}">
+      <img src="{base}{drawing_file(lang, 'd')}" width="{sw}" height="{sh}" loading="lazy" alt="{esc(c['sketch_alt'])}">
     </picture>
     <figcaption>{txt(c['sketch_cap'])}</figcaption>
   </figure>
@@ -892,7 +894,7 @@ def relief_share_page(d, lang, figs):
         strip = (f'<figure class="shr-fig">{room_picture(f"{asset}strip.webp", c["strip_alt"], pre, FIG_SIZES["full"], SHARE_ATTRS)}'
                  f'<figcaption>{u["strip_cap"]}</figcaption></figure>\n')
     drawing_webp(SITE / "assets" / "relief" / d["asset"])
-    poster_attrs = f'width="{pw}" height="{ph}" alt="{esc(c["alt"])}"'
+    poster_attrs = f'width="{pw}" height="{ph}" fetchpriority="high" alt="{esc(c["alt"])}"'
     body = f"""<figure class="shr-fig shr-relief{field}"><div class="relief-light" data-relief-light="{rel}" data-input="auto">
   {poster_picture(rel, pw, poster_sizes(d, pw, ph, 82), poster_attrs)}
 </div></figure>
