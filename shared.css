@@ -583,7 +583,7 @@ summary:focus-visible,
   .nav-hamburger { display: flex; }
   .nav-cta { display: none; }
   .nav-lang { display: none; }
-  .nav-sample { display: inline; }
+  .nav-sample { display: inline-block; padding: 6px 0; margin: -6px 0; }  /* 24px+ target, nav height unchanged */
   .section-inner { padding: 0 32px; }
   .footer-top { grid-template-columns: 1fr; gap: 48px; }
   .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
@@ -1052,6 +1052,17 @@ button.sys-link::after, a.sys-back::after, .dsg-pager a.dsg-pager__index::after 
    300-weight grey on cream is thin on a small screen: heavier weight, darker secondary inks. */
 @media (max-width: 720px) {
   :root { --ink-2: #2B261F; --ink-muted: #4A4339; }
+}
+/* ─── PHONE TYPE FLOOR + TAP TARGETS (mobile QA 2026-12-10) ───
+   Small-caps labels were 10-11px: 12px floor, CTA buttons 13px (tokens carry .sys-back .sys-link .dsg-pager__index
+   .btn-primary .btn-ghost). Rules below beat the pages' inline copies by specificity; letter-spacing and caps stay. */
+@media (max-width: 900px) {
+  :root { --t-eyebrow: 12px; --t-label: 12px; --btn-fs: 13px; }
+  html body :is(.eyebrow, .footer-col-title, .footer-location-eyebrow, .article-eyebrow, .article-meta, .step-number, .spec-label, .mg-eyebrow, .mg-link) { font-size: 12px; }
+  /* footer small print (address note, email/phone line, legal links, entity line, copyright) */
+  html body :is(.footer-location-note, .footer-cta-block p, .footer-copy, .footer-legal-entity, .footer-links a, .footer-links button) { font-size: 12px; }
+  /* top pad + equal negative margin: 24px+ hit area, the visible layout stays put */
+  html body :is(.btn-ghost, .uds-link, .mg-explore, .mg-link) { padding-top: 6px; margin-top: -6px; }
 }
 /* Weight 400 body copy at every width (desktop joined phone 2026-11-06) */
 :root { --w-body: 400; }
