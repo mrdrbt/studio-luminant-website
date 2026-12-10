@@ -750,6 +750,18 @@
    },
    "rooms": [
     {
+     "file": "assets/designs/glissando/room-lobby.webp",
+     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/insitu/2026-11-07_site-renders-r3_/2026-11-07_x-glissando-lobby-sig_wide40yaw12_gpt_1_final.png",
+     "tr": {
+      "alt": "Glissando, otel lobisi",
+      "cap": "Konsept: otel lobisi"
+     },
+     "en": {
+      "alt": "Glissando, hotel lobby",
+      "cap": "Concept: hotel lobby"
+     }
+    },
+    {
      "file": "assets/designs/glissando/room-guestroom.webp",
      "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-26_insitu_wave2/glissando_guestroom/r2/draws/2026-10-26_x-glissando-guestroom-w2r2_front40_50mm_gpt_2.png",
      "tr": {
@@ -799,15 +811,15 @@
     }
    ],
    "room": {
-    "file": "assets/designs/glissando/room-lobby.webp",
-    "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/insitu/2026-11-07_site-renders-r3_/2026-11-07_x-glissando-lobby-sig_wide40yaw12_gpt_1_final.png",
+    "file": "assets/designs/glissando/room-perfumery.webp",
+    "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-12-10_glissando_mj_hero/runs/tq/lock2/lock3c_d1.png",
     "tr": {
-     "alt": "Glissando, otel lobisi",
-     "cap": "Konsept: otel lobisi"
+     "alt": "Glissando, parfümeri",
+     "cap": "Konsept: parfümeri"
     },
     "en": {
-     "alt": "Glissando, hotel lobby",
-     "cap": "Concept: hotel lobby"
+     "alt": "Glissando, perfumery",
+     "cap": "Concept: perfumery"
     }
    }
   },
