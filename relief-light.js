@@ -401,6 +401,15 @@
     return state;
   }
 
+  function afterPoster(el, fn) {
+    var poster = el.querySelector('.relief-light__poster');
+    if (!poster || poster.complete) { fn(el); return; }   // no poster: mount() bails itself; complete covers a failed load too
+    var done = false;
+    function go() { if (done) return; done = true; fn(el); }
+    poster.addEventListener('load', go, { once: true });
+    poster.addEventListener('error', go, { once: true });
+  }
+
   function init() {
     var els = document.querySelectorAll('[data-relief-light]');
     if (!els.length || REDUCED) return;
@@ -410,7 +419,16 @@
       if (started) return;
       started = true;
       events.forEach(function (ev) { window.removeEventListener(ev, start, { passive: true }); });
-      for (var i = 0; i < els.length; i++) mount(els[i]);
+      // The poster is the LCP image: mount (manifest + normal + height fetches) only once it has loaded, so the
+      // textures never compete with it for bandwidth.
+      for (var i = 0; i < els.length; i++) {
+        var el = els[i];
+        // data-mount-on-wake: an owner (process-seq.js) sets data-wake and fires relieflight:wake when the relief
+        // is about to be seen, so a relief parked off-screen never fetches its textures at load.
+        if (el.hasAttribute('data-mount-on-wake') && !el.hasAttribute('data-wake')) {
+          el.addEventListener('relieflight:wake', function () { afterPoster(this, mount); }, { once: true });
+        } else afterPoster(el, mount);
+      }
     }
     events.forEach(function (ev) { window.addEventListener(ev, start, { passive: true }); });
     // Every device also starts once the page has loaded and gone idle (touch screens too since 2026-11-23),
