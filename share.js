@@ -64,6 +64,20 @@
     }
   }
 
+  // the share view's lower images load lazily: load them all, then print, so the PDF is never missing one
+  function allLoaded(done) {
+    var imgs = [].slice.call(document.querySelectorAll('img[loading="lazy"]')), left = 0;
+    imgs.forEach(function (i) {
+      i.loading = "eager";
+      if (i.complete) return;
+      left++;
+      var one = function () { if (--left === 0) done(); };
+      i.addEventListener("load", one, { once: true });
+      i.addEventListener("error", one, { once: true });
+    });
+    if (!left) done();
+  }
+
   // share view: project name and preparer from the hash, the PDF button, and the print a PDF request opened it for
   var meta = document.querySelector(".shr-meta");
   if (meta) {
@@ -77,11 +91,13 @@
     });
     meta.hidden = !shown.length;
     if (h.get("p")) document.title = clean(h.get("p")) + " — " + document.title;  // names the saved PDF
-    document.querySelector("[data-shr-print]").addEventListener("click", function () { window.print(); });
+    var printAll = function () { allLoaded(function () { window.print(); }); };
+    document.querySelector("[data-shr-print]").addEventListener("click", printAll);
+    window.addEventListener("beforeprint", function () { allLoaded(function () {}); });  // the browser's own Print: best effort
     if (h.get("print") !== "1") countView();  // the PDF button's own print tab is the sharer, not a reader
     if (h.get("print") === "1") {
-      if (document.readyState === "complete") window.print();
-      else window.addEventListener("load", function () { window.print(); });
+      if (document.readyState === "complete") printAll();
+      else window.addEventListener("load", printAll);
     }
   }
 })();
