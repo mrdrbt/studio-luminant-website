@@ -1436,15 +1436,15 @@
    },
    "rooms": [
     {
-     "file": "assets/designs/ricercar/room-bistro.webp",
-     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-12-10_ricercar_mj_hero/runs/hero/2026-12-10_x-ricercar-031-bench-r063006_hero_gpt_1.png",
+     "file": "assets/designs/ricercar/room-salon.webp",
+     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-12-10_ricercar_mj_salon/runs/hero/2026-12-10_x-ricercar-031-bench-r172637_hero_gpt_5.png",
      "tr": {
-      "alt": "Ricercar, teras bistro",
-      "cap": "Konsept: teras bistro"
+      "alt": "Ricercar, mücevher salonu",
+      "cap": "Konsept: mücevher salonu"
      },
      "en": {
-      "alt": "Ricercar, terrace bistro",
-      "cap": "Concept: terrace bistro"
+      "alt": "Ricercar, jewellery salon",
+      "cap": "Concept: jewellery salon"
      }
     },
     {
