@@ -1649,15 +1649,15 @@
     ]
    },
    "room": {
-    "file": "assets/designs/sonado/room-cafe.webp",
-    "source": "VAULT/Library/Relief/092_pleat-sway/insitu_still.png",
+    "file": "assets/designs/sonado/room-spa.webp",
+    "source": "FACTORY/00 — Staging/Images/2026-12-10_sonado_mj_hero/runs/hero/2026-12-10_x-sonado-092-bench-r050848_hero_gpt_1.png",
     "tr": {
-     "alt": "Sonado, kafe",
-     "cap": "Konsept: kafe"
+     "alt": "Sonado, spa",
+     "cap": "Konsept: spa"
     },
     "en": {
-     "alt": "Sonado, café",
-     "cap": "Concept: café"
+     "alt": "Sonado, spa",
+     "cap": "Concept: spa"
     }
    }
   }
