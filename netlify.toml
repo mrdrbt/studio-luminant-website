@@ -957,4 +957,54 @@
   status = 302
   force = true
 
+# hemiola: taken off the site 2026-12-10; temporary redirect to the index, content kept in tools/designs.json
+[[redirects]]
+  from = "/tasarim-hemiola.htm"
+  to = "/tasarimlar.htm"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/tasarim-hemiola"
+  to = "/tasarimlar.htm"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/en/design-hemiola.htm"
+  to = "/en/designs.htm"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/en/design-hemiola"
+  to = "/en/designs.htm"
+  status = 302
+  force = true
+
 # <<< designs-parked <<<
+
+# hemiola share pages (not covered by the generated block above): taken off the site 2026-12-10, redirect to the index
+[[redirects]]
+  from = "/tasarim-hemiola-paylas.htm"
+  to = "/tasarimlar.htm"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/tasarim-hemiola-paylas"
+  to = "/tasarimlar.htm"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/en/design-hemiola-share.htm"
+  to = "/en/designs.htm"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/en/design-hemiola-share"
+  to = "/en/designs.htm"
+  status = 302
+  force = true

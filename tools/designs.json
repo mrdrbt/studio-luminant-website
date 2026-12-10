@@ -140,7 +140,8 @@
    "kind": "relief",
    "code": "096",
    "library": "096_tirage",
-   "asset": "andante", "object_fixed": true,
+   "asset": "andante",
+   "object_fixed": true,
    "layout": "field",
    "tr": {
     "name": "Andante",
@@ -254,7 +255,8 @@
    "kind": "relief",
    "code": "065",
    "library": "065_lens",
-   "asset": "065-antiphon", "object_fixed": true,
+   "asset": "065-antiphon",
+   "object_fixed": true,
    "layout": "field",
    "tr": {
     "name": "Antiphon",
@@ -368,7 +370,8 @@
    "kind": "relief",
    "code": "004",
    "library": "004_iznik-cell03",
-   "asset": "004-fioritura", "object_fixed": true,
+   "asset": "004-fioritura",
+   "object_fixed": true,
    "layout": "field",
    "tr": {
     "name": "Fioritura",
@@ -482,7 +485,8 @@
    "kind": "relief",
    "code": "093",
    "library": "093_cove-course",
-   "asset": "093-fugato", "object_fixed": true,
+   "asset": "093-fugato",
+   "object_fixed": true,
    "layout": "panel",
    "tr": {
     "name": "Fugato",
@@ -862,135 +866,6 @@
    }
   },
   {
-   "slug": "hemiola",
-   "kind": "study",
-   "library": "099_skew",
-   "asset": "hemiola",
-   "src": {
-    "wall": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-21_portfolio_prestage/2040/2026-10-21_design03_wall.png",
-    "card": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-21_portfolio_prestage/2040/2026-10-21_design03_card.png"
-   },
-   "tr": {
-    "name": "Hemiola",
-    "size": "200 × 200 mm (blok)",
-    "story": "Her biri eğik bir açıklık taşıyan bloklardan, elle dizilmiş gibi okunan bir duvar çizdik.",
-    "title": "Hemiola: Eğik Açıklıklı Rölyef Blokları | Studio Luminant",
-    "meta": "Her biri eğik bir açıklık taşıyan bloklardan, elle dizilmiş gibi okunan bir duvar çizdik. Studio Luminant Atölye Tasarımları'ndan, Lumina PMAG™ ile.",
-    "wall_alt": "Hemiola, duvar çalışması, 1,5 mm derz",
-    "wall_cap": "Hemiola, duvar çalışması, 1,5 mm derz.",
-    "card_alt": "Hemiola, blokların 1,5 mm derzle yan yana dizildiği yakın plan",
-    "card_cap": "Hemiola, yakın plan, 1,5 mm derz.",
-    "sketch_alt": "Çizim: Hemiola kalıpları ve duvardaki dizilişleri",
-    "sketch_cap": "Çizim: Hemiola, kalıplar ve diziliş.",
-    "use": "Hemiola, her biri eğik bir açıklık taşıyan bloklardan kurulur ve elle örülmüş bir duvar gibi okunur; bloklar arasında 1,5 mm'lik bir derz kalır. Sayfadaki konsept görüntülerde tasarım iki yerde görünür: bir lobide oturma grubunun arkasında yükselen bir duvar olarak ve bir restoranda yemek alanıyla barın arasında. Rölyef yandan gelen ışıkta belirginleşir, dik ışıkta sakinleşir. Lobide böyle bir duvar için önce hangi kararların verilmesi gerektiğini [[lobby|lobi duvar kaplama]] rehberinde sıraladık.",
-    "faq": [
-     {
-      "q": "Hemiola hangi parçalardan oluşur, duvara nasıl dizilir?",
-      "a": "Duvar, dört kalıptan (A, B, C ve D) dökülen bloklarla kurulur ve bloklar arasında 1,5 mm'lik bir derz bırakılır. Kalıpların harfleri, sayfadaki çizimde her bloğun duvardaki yerini gösterir. Duvarınızın ölçülerini iletirseniz, Hemiola'nın o duvara nasıl yerleşeceğini bir yerleşim çiziminde gösteririz; duvarın kenarları, kolon yüzleri ve dış köşeler de bu çizimde çözülür."
-     },
-     {
-      "q": "Hemiola'nın rölyefi ne kadar derin?",
-      "a": "Derinlik, sayfadaki yakın plan görüntüde görülür. Kalıp, siparişiniz üzerine hazırlanır ve dökümden önce ana modeli siz onaylarsınız; dökülen parçalar bu modelle aynıdır, rölyefin derinliğini de döküm başlamadan modelin üzerinde görürsünüz."
-     }
-    ]
-   },
-   "en": {
-    "name": "Hemiola",
-    "size": "200 × 200 mm (block)",
-    "story": "A wall of blocks, each with an opening turned off square, drawn to read as hand-set.",
-    "title": "Hemiola: Skewed-Opening Block Relief Wall | Studio Luminant",
-    "meta": "A wall of blocks, each with an opening turned off square, drawn to read as hand-set. A Studio Luminant Studio Design, cast in Lumina PMAG™.",
-    "wall_alt": "Hemiola, wall study, 1.5 mm joint",
-    "wall_cap": "Hemiola, wall study, 1.5 mm joint.",
-    "card_alt": "Hemiola, close view of the blocks laid together with a 1.5 mm joint",
-    "card_cap": "Hemiola, close view, 1.5 mm joint.",
-    "sketch_alt": "Drawing: the Hemiola moulds and how they are laid on the wall",
-    "sketch_cap": "Drawing: Hemiola, moulds and lay.",
-    "use": "Hemiola is built from blocks, each with an opening turned off square, and reads as a wall laid by hand; a 1.5 mm joint runs between the blocks. The concept images on this page show it in two places: rising behind the seating of a lobby lounge, and between the dining area and the bar of a restaurant. The relief comes forward in raking light and settles in head-on light. What to settle first on a lobby wall like this is set out in the [[lobby|hotel lobby feature wall]] guide.",
-    "faq": [
-     {
-      "q": "What pieces make up Hemiola, and how are they laid?",
-      "a": "The wall is laid from blocks cast in four moulds, A to D, with a 1.5 mm joint between them. The letters show where each block sits in the lay drawn on this page. Send the dimensions of your wall and we show how Hemiola sits on it in a layout drawing; the edges of the wall, column faces and outside corners are worked out on the same drawing."
-     },
-     {
-      "q": "How deep is the Hemiola relief?",
-      "a": "The depth shows in the close-up image on this page. The mould is made for your order and you approve the master before anything is cast; the cast pieces match that master, so you see the depth of the relief on it before casting starts."
-     }
-    ]
-   },
-   "moulds": [
-    {
-     "letter": "A",
-     "source": "A1",
-     "src": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-25_design_moulds/hemiola/A.png"
-    },
-    {
-     "letter": "B",
-     "source": "A2",
-     "src": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-25_design_moulds/hemiola/B.png"
-    },
-    {
-     "letter": "C",
-     "source": "A3",
-     "src": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-25_design_moulds/hemiola/C.png"
-    },
-    {
-     "letter": "D",
-     "source": "A4",
-     "src": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-25_design_moulds/hemiola/D.png"
-    }
-   ],
-   "drawing": {
-    "tr": {
-     "d": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-21_portfolio_prestage/2040/2026-10-25_design03_drawing_tr.png",
-     "m": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-21_portfolio_prestage/2040/2026-10-25_design03_drawing_tr_m.png"
-    },
-    "en": {
-     "d": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-21_portfolio_prestage/2040/2026-10-25_design03_drawing_en.png",
-     "m": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-21_portfolio_prestage/2040/2026-10-25_design03_drawing_en_m.png"
-    }
-   },
-   "rooms": [
-    {
-     "file": "assets/designs/hemiola/room-lobby.webp",
-     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/insitu/2026-11-07_ceiling-rerender_/hemiola_lobby/draws/2026-11-07_x-hemiola-lobby-rr_through33_r2_gpt_1.png",
-     "tr": {
-      "alt": "Hemiola, lobi oturma alanı",
-      "cap": "Konsept: lobi oturma alanı"
-     },
-     "en": {
-      "alt": "Hemiola, lobby lounge",
-      "cap": "Concept: lobby lounge"
-     }
-    },
-    {
-     "file": "assets/designs/hemiola/room-diningbar.webp",
-     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-26_insitu_wave2/hemiola_diningbar/r2/draws/2026-10-26_x-hemiola-diningbar-w2r2_r4_gpt_2.png",
-     "tr": {
-      "alt": "Hemiola, yemek alanı ve bar",
-      "cap": "Konsept: yemek alanı ve bar"
-     },
-     "en": {
-      "alt": "Hemiola, dining and bar",
-      "cap": "Concept: dining and bar"
-     }
-    }
-   ],
-   "joint": true,
-   "room": {
-    "file": "assets/designs/hemiola/room-cafe.webp",
-    "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/insitu/2026-11-06_site-signature-rooms_/hemiola_divider/draws/2026-11-06_x-hemiola-divider-sig_through10_r2_gpt_1.png",
-    "tr": {
-     "alt": "Hemiola, kafe",
-     "cap": "Konsept: kafe"
-    },
-    "en": {
-     "alt": "Hemiola, café",
-     "cap": "Concept: café"
-    }
-   }
-  },
-  {
    "slug": "hocket",
    "kind": "relief",
    "code": "095",
@@ -1253,7 +1128,8 @@
    "kind": "relief",
    "code": "094",
    "library": "094_pillow-r4c",
-   "asset": "mezzavoce", "object_fixed": true,
+   "asset": "mezzavoce",
+   "object_fixed": true,
    "layout": "field",
    "tr": {
     "name": "Mezzavoce",
@@ -1367,7 +1243,8 @@
    "kind": "relief",
    "code": "031",
    "library": "031_gothic",
-   "asset": "031-ricercar", "object_fixed": true,
+   "asset": "031-ricercar",
+   "object_fixed": true,
    "layout": "field",
    "tr": {
     "name": "Ricercar",
@@ -1965,6 +1842,136 @@
       "a": "The relief reaches 16 mm. That depth gives crisp shadows at the edges of the motifs and legible breaks between the leaves; as the angle of the light changes, the cypress trunk, the tulip heads and the rose petals come forward in turn."
      }
     ]
+   },
+   "redirect": true
+  },
+  {
+   "slug": "hemiola",
+   "kind": "study",
+   "library": "099_skew",
+   "asset": "hemiola",
+   "src": {
+    "wall": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-21_portfolio_prestage/2040/2026-10-21_design03_wall.png",
+    "card": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-21_portfolio_prestage/2040/2026-10-21_design03_card.png"
+   },
+   "tr": {
+    "name": "Hemiola",
+    "size": "200 × 200 mm (blok)",
+    "story": "Her biri eğik bir açıklık taşıyan bloklardan, elle dizilmiş gibi okunan bir duvar çizdik.",
+    "title": "Hemiola: Eğik Açıklıklı Rölyef Blokları | Studio Luminant",
+    "meta": "Her biri eğik bir açıklık taşıyan bloklardan, elle dizilmiş gibi okunan bir duvar çizdik. Studio Luminant Atölye Tasarımları'ndan, Lumina PMAG™ ile.",
+    "wall_alt": "Hemiola, duvar çalışması, 1,5 mm derz",
+    "wall_cap": "Hemiola, duvar çalışması, 1,5 mm derz.",
+    "card_alt": "Hemiola, blokların 1,5 mm derzle yan yana dizildiği yakın plan",
+    "card_cap": "Hemiola, yakın plan, 1,5 mm derz.",
+    "sketch_alt": "Çizim: Hemiola kalıpları ve duvardaki dizilişleri",
+    "sketch_cap": "Çizim: Hemiola, kalıplar ve diziliş.",
+    "use": "Hemiola, her biri eğik bir açıklık taşıyan bloklardan kurulur ve elle örülmüş bir duvar gibi okunur; bloklar arasında 1,5 mm'lik bir derz kalır. Sayfadaki konsept görüntülerde tasarım iki yerde görünür: bir lobide oturma grubunun arkasında yükselen bir duvar olarak ve bir restoranda yemek alanıyla barın arasında. Rölyef yandan gelen ışıkta belirginleşir, dik ışıkta sakinleşir. Lobide böyle bir duvar için önce hangi kararların verilmesi gerektiğini [[lobby|lobi duvar kaplama]] rehberinde sıraladık.",
+    "faq": [
+     {
+      "q": "Hemiola hangi parçalardan oluşur, duvara nasıl dizilir?",
+      "a": "Duvar, dört kalıptan (A, B, C ve D) dökülen bloklarla kurulur ve bloklar arasında 1,5 mm'lik bir derz bırakılır. Kalıpların harfleri, sayfadaki çizimde her bloğun duvardaki yerini gösterir. Duvarınızın ölçülerini iletirseniz, Hemiola'nın o duvara nasıl yerleşeceğini bir yerleşim çiziminde gösteririz; duvarın kenarları, kolon yüzleri ve dış köşeler de bu çizimde çözülür."
+     },
+     {
+      "q": "Hemiola'nın rölyefi ne kadar derin?",
+      "a": "Derinlik, sayfadaki yakın plan görüntüde görülür. Kalıp, siparişiniz üzerine hazırlanır ve dökümden önce ana modeli siz onaylarsınız; dökülen parçalar bu modelle aynıdır, rölyefin derinliğini de döküm başlamadan modelin üzerinde görürsünüz."
+     }
+    ]
+   },
+   "en": {
+    "name": "Hemiola",
+    "size": "200 × 200 mm (block)",
+    "story": "A wall of blocks, each with an opening turned off square, drawn to read as hand-set.",
+    "title": "Hemiola: Skewed-Opening Block Relief Wall | Studio Luminant",
+    "meta": "A wall of blocks, each with an opening turned off square, drawn to read as hand-set. A Studio Luminant Studio Design, cast in Lumina PMAG™.",
+    "wall_alt": "Hemiola, wall study, 1.5 mm joint",
+    "wall_cap": "Hemiola, wall study, 1.5 mm joint.",
+    "card_alt": "Hemiola, close view of the blocks laid together with a 1.5 mm joint",
+    "card_cap": "Hemiola, close view, 1.5 mm joint.",
+    "sketch_alt": "Drawing: the Hemiola moulds and how they are laid on the wall",
+    "sketch_cap": "Drawing: Hemiola, moulds and lay.",
+    "use": "Hemiola is built from blocks, each with an opening turned off square, and reads as a wall laid by hand; a 1.5 mm joint runs between the blocks. The concept images on this page show it in two places: rising behind the seating of a lobby lounge, and between the dining area and the bar of a restaurant. The relief comes forward in raking light and settles in head-on light. What to settle first on a lobby wall like this is set out in the [[lobby|hotel lobby feature wall]] guide.",
+    "faq": [
+     {
+      "q": "What pieces make up Hemiola, and how are they laid?",
+      "a": "The wall is laid from blocks cast in four moulds, A to D, with a 1.5 mm joint between them. The letters show where each block sits in the lay drawn on this page. Send the dimensions of your wall and we show how Hemiola sits on it in a layout drawing; the edges of the wall, column faces and outside corners are worked out on the same drawing."
+     },
+     {
+      "q": "How deep is the Hemiola relief?",
+      "a": "The depth shows in the close-up image on this page. The mould is made for your order and you approve the master before anything is cast; the cast pieces match that master, so you see the depth of the relief on it before casting starts."
+     }
+    ]
+   },
+   "moulds": [
+    {
+     "letter": "A",
+     "source": "A1",
+     "src": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-25_design_moulds/hemiola/A.png"
+    },
+    {
+     "letter": "B",
+     "source": "A2",
+     "src": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-25_design_moulds/hemiola/B.png"
+    },
+    {
+     "letter": "C",
+     "source": "A3",
+     "src": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-25_design_moulds/hemiola/C.png"
+    },
+    {
+     "letter": "D",
+     "source": "A4",
+     "src": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-25_design_moulds/hemiola/D.png"
+    }
+   ],
+   "drawing": {
+    "tr": {
+     "d": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-21_portfolio_prestage/2040/2026-10-25_design03_drawing_tr.png",
+     "m": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-21_portfolio_prestage/2040/2026-10-25_design03_drawing_tr_m.png"
+    },
+    "en": {
+     "d": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-21_portfolio_prestage/2040/2026-10-25_design03_drawing_en.png",
+     "m": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-21_portfolio_prestage/2040/2026-10-25_design03_drawing_en_m.png"
+    }
+   },
+   "rooms": [
+    {
+     "file": "assets/designs/hemiola/room-lobby.webp",
+     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/insitu/2026-11-07_ceiling-rerender_/hemiola_lobby/draws/2026-11-07_x-hemiola-lobby-rr_through33_r2_gpt_1.png",
+     "tr": {
+      "alt": "Hemiola, lobi oturma alanı",
+      "cap": "Konsept: lobi oturma alanı"
+     },
+     "en": {
+      "alt": "Hemiola, lobby lounge",
+      "cap": "Concept: lobby lounge"
+     }
+    },
+    {
+     "file": "assets/designs/hemiola/room-diningbar.webp",
+     "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/Images/2026-10-26_insitu_wave2/hemiola_diningbar/r2/draws/2026-10-26_x-hemiola-diningbar-w2r2_r4_gpt_2.png",
+     "tr": {
+      "alt": "Hemiola, yemek alanı ve bar",
+      "cap": "Konsept: yemek alanı ve bar"
+     },
+     "en": {
+      "alt": "Hemiola, dining and bar",
+      "cap": "Concept: dining and bar"
+     }
+    }
+   ],
+   "joint": true,
+   "room": {
+    "file": "assets/designs/hemiola/room-cafe.webp",
+    "source": "VAULT/10 — AI & Tools/FACTORY/00 — Staging/insitu/2026-11-06_site-signature-rooms_/hemiola_divider/draws/2026-11-06_x-hemiola-divider-sig_through10_r2_gpt_1.png",
+    "tr": {
+     "alt": "Hemiola, kafe",
+     "cap": "Konsept: kafe"
+    },
+    "en": {
+     "alt": "Hemiola, café",
+     "cap": "Concept: café"
+    }
    },
    "redirect": true
   }

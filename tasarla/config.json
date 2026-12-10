@@ -24,7 +24,6 @@
     "L093",
     "GLI",
     "CRE",
-    "SKW",
     "HOC",
     "ROT",
     "MEZ",
@@ -32,7 +31,7 @@
     "DSH",
     "SON"
   ],
-  "_designs": "The Studio Designs the picker offers, in order (alphabetical by public name: Accelerando OPT, Andante AND, Antiphon ANT, Fioritura FIO, Fugato L093, Glissando GLI, Gruppetto CRE, Hemiola SKW, Hocket HOC, Melisma ROT, Mezzavoce MEZ, Ricercar RIC, Rondeau DSH, Sonado SON). A design with no baked kit is skipped. SKW (Hemiola) is a face preview: its kit is the front face of the Skew r8 screen as a height field, and every place it is named says so (strings preview_label). Fugato keeps its first code L093 (Library 093 cove-course) so old codes still open it. Kits not listed here (plates_r3, throat_r2) are hidden from the picker; their files stay, and an old code for one opens the default wall.",
+  "_designs": "The Studio Designs the picker offers, in order (alphabetical by public name: Accelerando OPT, Andante AND, Antiphon ANT, Fioritura FIO, Fugato L093, Glissando GLI, Gruppetto CRE, Hocket HOC, Melisma ROT, Mezzavoce MEZ, Ricercar RIC, Rondeau DSH, Sonado SON). A design with no baked kit is skipped. Hemiola (SKW) left the site 2026-12-10 (Burak): its code is unlisted, so it is hidden from the picker; its kit and strings stay on disk, and an old SKW code opens the default wall. Fugato keeps its first code L093 (Library 093 cove-course) so old codes still open it. Kits not listed here (plates_r3, throat_r2) are hidden from the picker; their files stay, and an old code for one opens the default wall.",
   "finishes": [{"id": "CANVAS", "swatch": "#E3DCCD"}],
   "finishes_held": [{"id": "VEIL", "swatch": "#E3DCCD"}, {"id": "GRIT", "swatch": "#E3DCCD"}],
   "_finishes_held": "Burak 2026-11-13: only paint-ready (Canvas) is offered for now. Veil / Grit wait here; move them back into finishes to offer them again. The test fixture serves them, so the finish-switching paths stay tested.",
@@ -361,7 +360,7 @@
       "days": null
     }
   },
-  "slugs": {"accelerando": "OPT", "andante": "AND", "antiphon": "ANT", "fioritura": "FIO", "fugato": "L093", "glissando": "GLI", "gruppetto": "CRE", "hemiola": "SKW", "hocket": "HOC", "melisma": "ROT", "mezzavoce": "MEZ", "ricercar": "RIC", "rondeau": "DSH", "sonado": "SON"},
+  "slugs": {"accelerando": "OPT", "andante": "AND", "antiphon": "ANT", "fioritura": "FIO", "fugato": "L093", "glissando": "GLI", "gruppetto": "CRE", "hocket": "HOC", "melisma": "ROT", "mezzavoce": "MEZ", "ricercar": "RIC", "rondeau": "DSH", "sonado": "SON"},
   "quote": {
     "endpoint": "https://mjmeqgljpyenuqorarte.supabase.co/functions/v1/lead-intake",
     "key": "sl_web_lead_k7Qm2P",
