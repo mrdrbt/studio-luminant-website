@@ -2,7 +2,7 @@
 // The designer does not load ../shared.js, so this repeats its two blocks: the `sl_attr` first-touch attribution and slStep().
 // Same sessionStorage keys (sl_attr, sl_steps), endpoint, key, is_test rule and sl_internal skip, so a visitor who moves to
 // a normal page keeps one attribution and is never counted twice. Keep in step with shared.js if either changes.
-// Steps here: land / page2, engaged (15 s visible), contact (WhatsApp or tel tap), lead (app.js calls window.slStep('lead')).
+// Steps here: land / page2, engaged (15 s visible), contact (WhatsApp or tel tap), lead (app.js calls window.slStep('lead')), seen_5s and scroll_25/50/75 (depth; migration 014).
 // No form_start: on the designer a focus only means playing with the tool.
 (function () {
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
@@ -37,7 +37,7 @@
       sessionStorage.setItem('sl_steps', JSON.stringify(done));
     } catch (e) { return; } // storage blocked: count nothing rather than count twice
     // Umami counts the landing itself; app.js already sends its own richer 'lead' event
-    if (step !== 'land' && step !== 'lead' && window.umami) window.umami.track(step);
+    if (step !== 'land' && step !== 'lead' && !/^(seen_|scroll_)/.test(step) && window.umami) window.umami.track(step);
     fetch(URL_, {
       method: 'POST',
       keepalive: true,
@@ -66,6 +66,29 @@
   function disarm() { clearTimeout(timer); timer = null; }
   if (!document.hidden) arm();
   document.addEventListener('visibilitychange', function () { if (document.hidden) disarm(); else arm(); });
+
+  // depth (migration 014), same as shared.js: seen_5s = 5 s of visible time, paused while hidden; scroll_25/50/75
+  var seenLeft = 5000, seenStart = 0, seenTimer = null;
+  function seenRun() {
+    if (seenTimer || seenLeft <= 0) return;
+    seenStart = Date.now();
+    seenTimer = setTimeout(function () { seenLeft = 0; slStep('seen_5s'); }, seenLeft);
+  }
+  function seenPause() {
+    if (!seenTimer) return;
+    clearTimeout(seenTimer); seenTimer = null;
+    seenLeft -= Date.now() - seenStart;
+  }
+  if (!document.hidden) seenRun();
+  document.addEventListener('visibilitychange', function () { if (document.hidden) seenPause(); else seenRun(); });
+  var depthMarks = [25, 50, 75];
+  function onDepth() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max <= 0) return;
+    while (depthMarks.length && window.scrollY / max * 100 >= depthMarks[0]) slStep('scroll_' + depthMarks.shift());
+    if (!depthMarks.length) window.removeEventListener('scroll', onDepth);
+  }
+  window.addEventListener('scroll', onDepth, { passive: true });
 
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');

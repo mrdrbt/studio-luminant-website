@@ -58,7 +58,7 @@ var SL_UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'u
 // GA4 waits for cookie consent, which most ad visitors never give, so the funnel is also counted here:
 // one row per step per browser session in Supabase `site_steps` (migration 010_site_steps.sql).
 // Each row is the step, the page path and the session's utm_* set: no cookie, no visitor id, no IP.
-// sessionStorage only stops a step counting twice. Steps: land, engaged, page2, form_view, form_start, lead, contact (a WhatsApp or phone tap; migration 011, tel: added 2026-12-01).
+// sessionStorage only stops a step counting twice. Steps: land, engaged, page2, form_view, form_start, lead, contact (a WhatsApp or phone tap; migration 011, tel: added 2026-12-01), seen_5s, scroll_25/50/75 (depth; migration 014).
 var SL_STEPS_URL = 'https://mjmeqgljpyenuqorarte.supabase.co/rest/v1/rpc/log_site_step';
 var SL_STEPS_KEY = 'sb_publishable_vCLQ5AGLhXUCRzbR-XDtxA_ds5-h_R5'; // Supabase publishable key (public by design); empty = counting off
 function slStep(step) {
@@ -70,7 +70,8 @@ function slStep(step) {
     done.push(step);
     sessionStorage.setItem('sl_steps', JSON.stringify(done));
   } catch (e) { return; } // storage blocked: count nothing rather than count twice
-  if (step !== 'land' && window.umami) window.umami.track(step); // Umami counts the landing itself as a page view
+  // Umami counts the landing itself as a page view; depth steps stay out of it (site_steps only)
+  if (step !== 'land' && !/^(seen_|scroll_)/.test(step) && window.umami) window.umami.track(step);
   var a = window.slAttribution ? window.slAttribution() : {};
   fetch(SL_STEPS_URL, {
     method: 'POST',
@@ -106,6 +107,30 @@ function slStep(step) {
     }
   }
   window.addEventListener('scroll', onScroll, { passive: true });
+
+  // depth (migration 014): when do visitors leave? seen_5s = 5 s of visible time, paused while the tab is hidden;
+  // scroll_25/50/75 = share of the page scrolled. `engaged` above keeps its definition so its trend stays comparable.
+  var seenLeft = 5000, seenStart = 0, seenTimer = null;
+  function seenRun() {
+    if (seenTimer || seenLeft <= 0) return;
+    seenStart = Date.now();
+    seenTimer = setTimeout(function () { seenLeft = 0; slStep('seen_5s'); }, seenLeft);
+  }
+  function seenPause() {
+    if (!seenTimer) return;
+    clearTimeout(seenTimer); seenTimer = null;
+    seenLeft -= Date.now() - seenStart;
+  }
+  if (!document.hidden) seenRun();
+  document.addEventListener('visibilitychange', function () { if (document.hidden) seenPause(); else seenRun(); });
+  var depthMarks = [25, 50, 75];
+  function onDepth() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max <= 0) return;
+    while (depthMarks.length && window.scrollY / max * 100 >= depthMarks[0]) slStep('scroll_' + depthMarks.shift());
+    if (!depthMarks.length) window.removeEventListener('scroll', onDepth);
+  }
+  window.addEventListener('scroll', onDepth, { passive: true });
 
   var forms = document.querySelectorAll('form[data-form-type]');
   if (!forms.length) return;
