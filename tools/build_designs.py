@@ -29,6 +29,7 @@ import argparse
 import html
 import json
 import re
+import sys
 from datetime import date
 from pathlib import Path
 
@@ -1353,8 +1354,47 @@ def library_warnings(data, library):
     return out
 
 
+def _draw_gate_of(src):
+    """The bench draw gate behind a GPT in-situ draw (same semantics as the umbrella's Image Curation/curator_commit.py `_draw_gate_of`):
+    None when `src` has no `<stem>.shot.json` with a `gpt_gate` key or an openrouter_run generator; else (state, failed checks), state FAIL / PASS / UNASSESSED."""
+    try:
+        side = json.loads(Path(src).with_suffix(".shot.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    if not isinstance(side, dict) or not ("gpt_gate" in side or "openrouter_run" in str(side.get("generator", ""))):
+        return None
+    g = side.get("gpt_gate")
+    g = g if isinstance(g, dict) else {}
+    failed = [k for k, ok in (g.get("checks") or {}).items() if not ok] or list(side.get("failed_checks") or [])
+    if g.get("pass") is False:
+        return "FAIL", failed
+    return ("PASS" if g.get("pass") is True and g.get("verdict") != "UNASSESSED" else "UNASSESSED"), failed
+
+
+def room_gate_check(data):
+    """Read the draw gate of every room render's `source` (designs.json room / rooms entries). Any FAIL refuses the build; an UNASSESSED draw
+    (gate not run) warns on stderr. Returns {slug: {file: "PASS"|"UNASSESSED"}} for draws only; a source with no draw sidecar is not a draw."""
+    states, refused = {}, []
+    for d in data["designs"]:
+        for r in ([d["room"]] if d.get("room") else []) + (d.get("rooms") or []):
+            src = r.get("source")
+            g = _draw_gate_of(ROOT / src) if src else None
+            if g is None:
+                continue
+            if g[0] == "FAIL":
+                refused.append(f"  {d['slug']} {r['file']}: failed {', '.join(g[1]) or 'no check named'} ({src})")
+                continue
+            if g[0] == "UNASSESSED":
+                print(f"UNASSESSED: {d['slug']} {r['file']}: bench draw gate not run (bench.py gate-gpt <run_dir>)", file=sys.stderr)
+            states.setdefault(d["slug"], {})[r["file"]] = g[0]
+    if refused:
+        raise SystemExit("DRAW GATE FAIL: room render(s) failed the bench draw gate:\n" + "\n".join(refused))
+    return states
+
+
 def build(library, rebuild_images=False):
     data = json.loads(designs_path().read_text(encoding="utf-8"))
+    room_gate_check(data)
     for line in library_warnings(data, library):
         print(line)
     no_tray = {d["slug"]: m for d in data["designs"] if (m := tray_missing(d["slug"]))}
