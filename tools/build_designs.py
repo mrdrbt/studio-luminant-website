@@ -26,6 +26,7 @@ site-haritasi.htm, en/site-map.htm and the netlify.toml parked-design redirects 
 Usage:  python tools/build_designs.py [--library <VAULT/Library/Relief>]
 """
 import argparse
+import hashlib
 import html
 import json
 import re
@@ -1368,12 +1369,25 @@ def _draw_gate_of(src):
     failed = [k for k, ok in (g.get("checks") or {}).items() if not ok] or list(side.get("failed_checks") or [])
     if g.get("pass") is False:
         return "FAIL", failed
-    return ("PASS" if g.get("pass") is True and g.get("verdict") != "UNASSESSED" else "UNASSESSED"), failed
+    if g.get("pass") is True and g.get("verdict") != "UNASSESSED":
+        return "PASS", failed
+    return ("LOOKED" if _look_valid(src, side) else "UNASSESSED"), failed
+
+
+def _look_valid(src, side):
+    """A manual look (umbrella insitu_bench/gate_look.py, Burak ruling 2026-12-13) is valid while the gate is still UNASSESSED and the draw bytes hash to the recorded sha256."""
+    g, gl = side.get("gpt_gate"), side.get("gpt_gate_look")
+    if not (isinstance(g, dict) and g.get("pass") is None and g.get("verdict") == "UNASSESSED" and isinstance(gl, dict) and gl.get("reason") and gl.get("draw_sha256")):
+        return False
+    try:
+        return hashlib.sha256(Path(src).read_bytes()).hexdigest() == gl["draw_sha256"]
+    except OSError:
+        return False
 
 
 def room_gate_check(data):
     """Read the draw gate of every room render's `source` (designs.json room / rooms entries). Any FAIL refuses the build; an UNASSESSED draw
-    (gate not run) warns on stderr. Returns {slug: {file: "PASS"|"UNASSESSED"}} for draws only; a source with no draw sidecar is not a draw."""
+    (gate not run) warns on stderr. Returns {slug: {file: "PASS"|"LOOKED"|"UNASSESSED"}} for draws only; a source with no draw sidecar is not a draw."""
     states, refused = {}, []
     for d in data["designs"]:
         for r in ([d["room"]] if d.get("room") else []) + (d.get("rooms") or []):
@@ -1386,6 +1400,8 @@ def room_gate_check(data):
                 continue
             if g[0] == "UNASSESSED":
                 print(f"UNASSESSED: {d['slug']} {r['file']}: bench draw gate not run (bench.py gate-gpt <run_dir>)", file=sys.stderr)
+            elif g[0] == "LOOKED":
+                print(f"LOOKED (Julio): {d['slug']} {r['file']}: draw gate UNASSESSED, cleared by a manual look", file=sys.stderr)
             states.setdefault(d["slug"], {})[r["file"]] = g[0]
     if refused:
         raise SystemExit("DRAW GATE FAIL: room render(s) failed the bench draw gate:\n" + "\n".join(refused))
