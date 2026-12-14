@@ -5,7 +5,7 @@
     "en": "Studio Designs"
   },
   "default_locale": "tr",
-  "default_code": "ANT-2E2G-SJJX-TRRA-BQS9-RH",
+  "default_code": "DSH-225H-9KBH-2RRA-BQS9-R6",
   "default_size": {
     "OPT": { "cols": 6, "rows": 4 },
     "AND": { "cols": 2, "rows": 2 },
@@ -15,7 +15,7 @@
     "HOC": { "cols": 3, "rows": 2 },
     "RIC": { "cols": 2, "rows": 2 }
   },
-  "_default_size": "The wall a design opens on, in modules (Fable blind read 2026-11-03, Burak approved): chosen by the design on its first pick (unless the architect typed a wall) and for a code-less open. Glissando is modelled as 600 x 600 halves top/bottom, so 2 x 4 modules = 2 plates wide x 2 plates high (1.2 x 2.4 m, whole lay period). A design not listed keeps its gallery plan (plans) or 8 x 4 (bond / corners); Hemiola and Fugato are fixed plans and never read this. A share code carries its own cols/rows and ignores it. default_code follows the Accelerando default (6 x 4).",
+  "_default_size": "The wall a design opens on, in modules (Fable blind read 2026-11-03, Burak approved): chosen by the design on its first pick (unless the architect typed a wall) and for a code-less open. Glissando is modelled as 600 x 600 halves top/bottom, so 2 x 4 modules = 2 plates wide x 2 plates high (1.2 x 2.4 m, whole lay period). A design not listed keeps its gallery plan (plans) or 8 x 4 (bond / corners); Hemiola and Fugato are fixed plans and never read this. A share code carries its own cols/rows and ignores it. default_code opens on Rondeau at its first-pick wall (Burak 2026-12-15).",
   "designs": [
     "OPT",
     "AND",
