@@ -2,8 +2,9 @@
 // The designer does not load ../shared.js, so this repeats its two blocks: the `sl_attr` first-touch attribution and slStep().
 // Same sessionStorage keys (sl_attr, sl_steps), endpoint, key, is_test rule and sl_internal skip, so a visitor who moves to
 // a normal page keeps one attribution and is never counted twice. Keep in step with shared.js if either changes.
-// Steps here: land / page2, engaged (15 s visible), contact (WhatsApp or tel tap), lead (app.js calls window.slStep('lead')), seen_5s and scroll_25/50/75 (depth; migration 014).
-// No form_start: on the designer a focus only means playing with the tool.
+// Steps here: land / page2, engaged (15 s visible), contact (WhatsApp or tel tap), lead (app.js calls window.slStep('lead')), seen_5s and scroll_25/50/75 (depth; migration 014),
+// form_view / form_start on the quote form (#quote-form) only. A focus elsewhere in the tool only means playing with it, so it counts nothing.
+// Also loaded by the A-00 / A-03 sheets (material.html, laying.html), so moving to one counts as page2.
 (function () {
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
   function slPath(p) { try { return decodeURIComponent(p); } catch (e) { return p; } }
@@ -94,4 +95,19 @@
     var a = e.target.closest && e.target.closest('a[href]');
     if (a && /^(tel:|https:\/\/(wa\.me|api\.whatsapp\.com)\/)/i.test(a.getAttribute('href'))) slStep('contact');
   });
+
+  // form_view / form_start, as in shared.js, scoped to the quote form (this script runs in <head>, before the form exists)
+  function watchQuoteForm() {
+    var form = document.getElementById('quote-form');
+    if (!form) return;
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        if (entries.some(function (en) { return en.isIntersecting; })) { slStep('form_view'); io.disconnect(); }
+      });
+      io.observe(form);
+    }
+    form.addEventListener('focusin', function () { slStep('form_start'); }, { once: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchQuoteForm);
+  else watchQuoteForm();
 })();
