@@ -1355,9 +1355,43 @@ def library_warnings(data, library):
     return out
 
 
+GATE_ROOT = ROOT / "VAULT" / "10 — AI & Tools"
+# Mirror of insitu_bench/bench.py GATE_CODE_FILES / gate_code_version() (the website cannot import the bench; test_gate_code_matches_the_umbrella_bench keeps them equal).
+GATE_CODE_FILES = ("insitu_bench/bench.py", "carving_match.py", "insitu_bench/motif_keep.py", "insitu_bench/pattern_match.py", "insitu_bench/furniture_blocks.py", "insitu_bench/footprint_check.py")
+GATE_PY = "C:/SL-Heavy/_experiments/relief_venv/Scripts/python.exe"
+
+
+def gate_code_current():
+    """The bench gate's current code version (12-hex sha256, same recipe as bench.gate_code_version), or None when a gate source file is not found (unverifiable)."""
+    h = hashlib.sha256()
+    for rel in GATE_CODE_FILES:
+        try:
+            data = (GATE_ROOT / rel).read_bytes().replace(b"\r\n", b"\n")
+        except OSError:
+            return None
+        h.update(rel.encode() + b"\0" + data + b"\0")
+    return h.hexdigest()[:12]
+
+
+def _regate_cmd(src):
+    return f'{GATE_PY} "{(GATE_ROOT / "insitu_bench" / "bench.py").as_posix()}" gate-gpt "{src}"'
+
+
+def _stale_of(g):
+    """None when the verdict's `gate_code` equals the current gate code; else "unstamped" (no stamp), "differs", or "unverifiable" (gate source not found)."""
+    stamp = g.get("gate_code")
+    cur = gate_code_current()
+    if cur is None:
+        return "unverifiable"
+    if not stamp:
+        return "unstamped"
+    return None if stamp == cur else "differs"
+
+
 def _draw_gate_of(src):
     """The bench draw gate behind a GPT in-situ draw (same semantics as the umbrella's Image Curation/curator_commit.py `_draw_gate_of`):
-    None when `src` has no `<stem>.shot.json` with a `gpt_gate` key or an openrouter_run generator; else (state, failed checks), state FAIL / PASS / UNASSESSED."""
+    None when `src` has no `<stem>.shot.json` with a `gpt_gate` key or an openrouter_run generator; else (state, failed checks, stale), state FAIL / PASS / LOOKED / UNASSESSED;
+    stale = None | "unstamped" | "differs" | "unverifiable" for a gated (FAIL / PASS) verdict (see _stale_of), else None."""
     try:
         side = json.loads(Path(src).with_suffix(".shot.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -1368,10 +1402,10 @@ def _draw_gate_of(src):
     g = g if isinstance(g, dict) else {}
     failed = [k for k, ok in (g.get("checks") or {}).items() if not ok] or list(side.get("failed_checks") or [])
     if g.get("pass") is False:
-        return "FAIL", failed
+        return "FAIL", failed, _stale_of(g)
     if g.get("pass") is True and g.get("verdict") != "UNASSESSED":
-        return "PASS", failed
-    return ("LOOKED" if _look_valid(src, side) else "UNASSESSED"), failed
+        return "PASS", failed, _stale_of(g)
+    return ("LOOKED" if _look_valid(src, side) else "UNASSESSED"), failed, None
 
 
 def _look_valid(src, side):
@@ -1395,9 +1429,16 @@ def room_gate_check(data):
             g = _draw_gate_of(ROOT / src) if src else None
             if g is None:
                 continue
+            stale = g[2]
             if g[0] == "FAIL":
-                refused.append(f"  {d['slug']} {r['file']}: failed {', '.join(g[1]) or 'no check named'} ({src})")
+                note = ""
+                if stale:      # fail-closed: a stale FAIL still refuses, but names the re-gate that may clear it
+                    note = f" [STALE verdict ({stale}); re-gate: {_regate_cmd(ROOT / src)}]"
+                refused.append(f"  {d['slug']} {r['file']}: failed {', '.join(g[1]) or 'no check named'} ({src}){note}")
                 continue
+            if g[0] == "PASS" and stale:
+                what = "gate code not found, stamp unverifiable" if stale == "unverifiable" else f"STALE-{stale} verdict, not stamped by the current gate code"
+                print(f"WARN: {d['slug']} {r['file']}: {what}; re-gate: {_regate_cmd(ROOT / src)}", file=sys.stderr)
             if g[0] == "UNASSESSED":
                 print(f"UNASSESSED: {d['slug']} {r['file']}: bench draw gate not run (bench.py gate-gpt <run_dir>)", file=sys.stderr)
             elif g[0] == "LOOKED":

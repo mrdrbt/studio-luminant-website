@@ -78,3 +78,54 @@ def test_regate_fail_wins_and_pass_is_pass(tmp_path):
     assert bd._draw_gate_of(p)[0] == "FAIL"
     q = _looked_draw(tmp_path, "l4", {"pass": True, "verdict": "PASS", "checks": {}})
     assert bd._draw_gate_of(q)[0] == "PASS"
+
+
+# GATE-VERDICT-UNVERSIONED: a verdict is trusted only when stamped with the current gate code.
+def test_gate_code_matches_the_umbrella_bench():
+    pytest.importorskip("numpy")
+    sys.path[:0] = [str(bd.GATE_ROOT), str(bd.GATE_ROOT / "insitu_bench")]
+    import bench
+    assert bd.GATE_CODE_FILES == bench.GATE_CODE_FILES
+    assert bd.gate_code_current() == bench.gate_code_version()
+
+
+@pytest.fixture
+def cur(monkeypatch):
+    monkeypatch.setattr(bd, "gate_code_current", lambda: "cur123456789")
+
+
+def _stamped(tmp_path, name, gate, code):
+    return _draw(tmp_path, name, dict(gate, **({"gate_code": code, "gated_at": "2026-12-16T10:00:00+03:00"} if code else {})))
+
+
+def test_stale_fail_still_refuses_and_names_the_regate_command(tmp_path, cur):
+    for i, code in enumerate((None, "old000000000")):
+        p = _stamped(tmp_path, f"s{i}", {"pass": False, "checks": {"occlusion": False}}, code)
+        with pytest.raises(SystemExit) as e:
+            bd.room_gate_check(_data(p))
+        msg = str(e.value)
+        assert "STALE" in msg and "bench.py" in msg and f'gate-gpt "{p}"' in msg and "relief_venv" in msg
+
+
+def test_current_stamped_fail_refuses_without_stale_note(tmp_path, cur):
+    p = _stamped(tmp_path, "c", {"pass": False, "checks": {"occlusion": False}}, "cur123456789")
+    with pytest.raises(SystemExit) as e:
+        bd.room_gate_check(_data(p))
+    assert "STALE" not in str(e.value)
+
+
+def test_stale_pass_warns_with_command_and_current_pass_is_silent(tmp_path, cur, capsys):
+    old = _stamped(tmp_path, "o", {"pass": True, "verdict": "PASS"}, None)
+    assert bd.room_gate_check(_data(old))["x"]["assets/designs/x/room-0.webp"] == "PASS"
+    err = capsys.readouterr().err
+    assert "STALE" in err and f'gate-gpt "{old}"' in err
+    ok = _stamped(tmp_path, "k", {"pass": True, "verdict": "PASS"}, "cur123456789")
+    bd.room_gate_check(_data(ok))
+    assert capsys.readouterr().err == ""
+
+
+def test_unverifiable_gate_code_warns_and_does_not_crash(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(bd, "gate_code_current", lambda: None)
+    p = _stamped(tmp_path, "u", {"pass": True, "verdict": "PASS"}, "whatever0000")
+    assert bd.room_gate_check(_data(p))["x"]["assets/designs/x/room-0.webp"] == "PASS"
+    assert "unverifiable" in capsys.readouterr().err
