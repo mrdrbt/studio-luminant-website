@@ -1357,7 +1357,7 @@ def library_warnings(data, library):
 
 GATE_ROOT = ROOT / "VAULT" / "10 — AI & Tools"
 # Mirror of insitu_bench/bench.py GATE_CODE_FILES / gate_code_version() (the website cannot import the bench; test_gate_code_matches_the_umbrella_bench keeps them equal).
-GATE_CODE_FILES = ("insitu_bench/bench.py", "carving_match.py", "insitu_bench/motif_keep.py", "insitu_bench/pattern_match.py", "insitu_bench/furniture_blocks.py", "insitu_bench/footprint_check.py")
+GATE_CODE_FILES = ("insitu_bench/bench.py", "carving_match.py", "insitu_bench/motif_keep.py", "insitu_bench/pattern_match.py", "insitu_bench/furniture_blocks.py", "insitu_bench/footprint_check.py", "insitu_bench/local_keep.py")
 GATE_PY = "C:/SL-Heavy/_experiments/relief_venv/Scripts/python.exe"
 
 
