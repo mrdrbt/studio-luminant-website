@@ -1403,8 +1403,9 @@ def _draw_gate_of(src):
     failed = [k for k, ok in (g.get("checks") or {}).items() if not ok] or list(side.get("failed_checks") or [])
     if g.get("pass") is False:
         return "FAIL", failed, _stale_of(g)
-    if g.get("pass") is True and g.get("verdict") != "UNASSESSED":
-        return "PASS", failed, _stale_of(g)
+    grey = (g.get("info") or {}).get("block_grey")
+    if g.get("pass") is True and g.get("verdict") != "UNASSESSED" and not (isinstance(grey, dict) and grey.get("level") == "REVIEW"):
+        return "PASS", failed, _stale_of(g)          # a block_grey REVIEW (grey block left in the draw) reads UNASSESSED, as in curator_commit
     return ("LOOKED" if _look_valid(src, side) else "UNASSESSED"), failed, None
 
 

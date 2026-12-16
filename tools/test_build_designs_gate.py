@@ -129,3 +129,9 @@ def test_unverifiable_gate_code_warns_and_does_not_crash(tmp_path, monkeypatch, 
     p = _stamped(tmp_path, "u", {"pass": True, "verdict": "PASS"}, "whatever0000")
     assert bd.room_gate_check(_data(p))["x"]["assets/designs/x/room-0.webp"] == "PASS"
     assert "unverifiable" in capsys.readouterr().err
+
+
+def test_block_grey_review_reads_unassessed_never_pass(tmp_path, capsys):
+    """A grey furniture block left in the draw (bench info.block_grey REVIEW) is UNASSESSED, like the umbrella curator reads it."""
+    p = _draw(tmp_path, "g", {"pass": True, "verdict": "PASS", "info": {"block_grey": {"level": "REVIEW", "line": "grey block left"}}})
+    assert bd._draw_gate_of(p)[0] == "UNASSESSED"
