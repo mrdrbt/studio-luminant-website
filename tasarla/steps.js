@@ -3,7 +3,7 @@
 // Same sessionStorage keys (sl_attr, sl_steps), endpoint, key, is_test rule and sl_internal skip, so a visitor who moves to
 // a normal page keeps one attribution and is never counted twice. Keep in step with shared.js if either changes.
 // Steps here: land / page2, engaged (15 s visible), contact (WhatsApp or tel tap), lead (app.js calls window.slStep('lead')), seen_5s and scroll_25/50/75 (depth; migration 014),
-// form_view / form_start on the quote form (#quote-form) only. A focus elsewhere in the tool only means playing with it, so it counts nothing.
+// form_view / form_start on the quote panel only (#quote-form, plus the wall size fields for form_start). A focus elsewhere in the tool only means playing with it, so it counts nothing.
 // Also loaded by the A-00 / A-03 sheets (material.html, laying.html), so moving to one counts as page2.
 (function () {
   var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
@@ -96,17 +96,36 @@
     if (a && /^(tel:|https:\/\/(wa\.me|api\.whatsapp\.com)\/)/i.test(a.getAttribute('href'))) slStep('contact');
   });
 
-  // form_view / form_start, as in shared.js, scoped to the quote form (this script runs in <head>, before the form exists)
+  // form_view / form_start on the quote panel (this script runs in <head>, before the form exists).
+  // form_view: the form is on screen AFTER the visitor has scrolled. A quote-mode ad link opens with the form already in
+  // the first phone screen, so counting on load made form_view equal land (2026-12-18).
+  // form_start: the first typed-in field of the panel, the wall width / height (#q-wall) included; they sit outside #quote-form.
   function watchQuoteForm() {
     var form = document.getElementById('quote-form');
-    if (!form) return;
+    var panel = document.getElementById('quote');
+    if (!form || !panel) return;
     if ('IntersectionObserver' in window) {
+      // checked from both sides: the observer reports after the scroll events end, so either one may be last
+      var visible = false;
+      var check = function () {
+        if (!visible || window.scrollY <= 0) return;
+        slStep('form_view');
+        io.disconnect();
+        window.removeEventListener('scroll', check);
+      };
       var io = new IntersectionObserver(function (entries) {
-        if (entries.some(function (en) { return en.isIntersecting; })) { slStep('form_view'); io.disconnect(); }
+        visible = entries.some(function (en) { return en.isIntersecting; });
+        check();
       });
       io.observe(form);
+      window.addEventListener('scroll', check, { passive: true });
     }
-    form.addEventListener('focusin', function () { slStep('form_start'); }, { once: true });
+    var onFocus = function (e) {
+      if (!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      slStep('form_start');
+      panel.removeEventListener('focusin', onFocus);
+    };
+    panel.addEventListener('focusin', onFocus);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchQuoteForm);
   else watchQuoteForm();
