@@ -54,7 +54,7 @@ def esc(s):
 
 def pmag(s):
     """The product name kept out of machine translation, as the committed captions carry it."""
-    return s.replace("Lumina PMAG™", '<span translate="no">Lumina PMAG™</span>')
+    return s.replace("G1", '<span translate="no">G1</span>', 1)
 
 
 def webpage_ld(c, lang, url, concept_url, alt):

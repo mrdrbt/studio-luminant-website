@@ -3,6 +3,7 @@
  "designs": [
   {
    "slug": "accelerando",
+   "spec_code": "AC-40",
    "kind": "study",
    "library": "097_optic",
    "asset": "accelerando",
@@ -16,7 +17,7 @@
     "depth": "20 mm",
     "story": "Boyutu duvar boyunca kademeli olarak değişen hücrelerden bir alan çizdik.",
     "title": "Accelerando: Kademeli Hücreli Rölyef Duvar | Studio Luminant",
-    "meta": "Boyutu duvar boyunca kademeli olarak değişen hücrelerden bir alan çizdik. Studio Luminant Atölye Tasarımları'ndan, Lumina PMAG™ ile.",
+    "meta": "Boyutu duvar boyunca kademeli olarak değişen hücrelerden bir alan çizdik. Studio Luminant Atölye Tasarımları'ndan, G1 — polimer modifiye kompozit alçı ile.",
     "wall_alt": "Accelerando, duvar çalışması",
     "wall_cap": "Accelerando, duvar çalışması.",
     "card_alt": "Accelerando, yüzeyin yakın planı",
@@ -41,7 +42,7 @@
     "depth": "20 mm",
     "story": "We drew a field of cells whose size grades across the wall.",
     "title": "Accelerando: Graded-Cell Relief Wall Panel | Studio Luminant",
-    "meta": "We drew a field of cells whose size grades across the wall. A Studio Luminant Studio Design, cast in Lumina PMAG™.",
+    "meta": "We drew a field of cells whose size grades across the wall. A Studio Luminant Studio Design, cast in G1 — polymer-modified gypsum composite.",
     "wall_alt": "Accelerando, wall study",
     "wall_cap": "Accelerando, wall study.",
     "card_alt": "Accelerando, close view of the surface",
@@ -137,6 +138,7 @@
   },
   {
    "slug": "andante",
+   "spec_code": "AN-120x60",
    "kind": "relief",
    "code": "096",
    "library": "096_tirage",
@@ -153,7 +155,7 @@
     "object_alt": "Andante paneli, yalama ışıkta",
     "strip_alt": "Andante panellerinden oluşan bir duvar, konsept",
     "title": "Andante: Taranmış Nervürlü Rölyef Paneli | Studio Luminant",
-    "meta": "Yatay nervürler, ebru tarağı gibi dört dikey çizgi boyunca çekilir ve sivri kıvrımlarla döner. Lumina PMAG™ ile Sapanca'da dökülür.",
+    "meta": "Yatay nervürler, ebru tarağı gibi dört dikey çizgi boyunca çekilir ve sivri kıvrımlarla döner. Studio Luminant G1 — polimer modifiye kompozit alçı ile Sapanca'da dökülür.",
     "sections": [
      {
       "h": "Desen",
@@ -200,7 +202,7 @@
     "object_alt": "Andante panel in raking light",
     "strip_alt": "Wall laid in Andante panels, concept",
     "title": "Andante: Combed-Rib Relief Wall Panel | Studio Luminant",
-    "meta": "Horizontal ribs pulled along four vertical lines, like a comb through marbling, turning in sharp cusps. Cast in Lumina PMAG™ in Sapanca, Turkey.",
+    "meta": "Horizontal ribs pulled along four vertical lines, like a comb through marbling, turning in sharp cusps. Cast in Studio Luminant G1 — polymer-modified gypsum composite in Sapanca, Turkey.",
     "sections": [
      {
       "h": "The pattern",
@@ -266,6 +268,7 @@
   },
   {
    "slug": "antiphon",
+   "spec_code": "AP-60",
    "kind": "relief",
    "code": "065",
    "library": "065_lens",
@@ -282,7 +285,7 @@
     "object_alt": "Antiphon paneli, yalama ışıkta",
     "strip_alt": "Antiphon panellerinden oluşan bir duvar şeridi, konsept",
     "title": "Antiphon: Dalgalı Şeritli Rölyef Paneli | Studio Luminant",
-    "meta": "Kenarları birbirinin tersine dalgalanan dikey şeritler; her şerit daralıp genişleyerek badem biçimleri oluşturur. Lumina PMAG™ ile Sapanca'da dökülür.",
+    "meta": "Kenarları birbirinin tersine dalgalanan dikey şeritler; her şerit daralıp genişleyerek badem biçimleri oluşturur. Studio Luminant G1 — polimer modifiye kompozit alçı ile Sapanca'da dökülür.",
     "sections": [
      {
       "h": "Desen",
@@ -329,7 +332,7 @@
     "object_alt": "Antiphon panel in raking light",
     "strip_alt": "Wall strip laid in Antiphon panels, concept",
     "title": "Antiphon: Wave-Band Relief Wall Panel | Studio Luminant",
-    "meta": "Vertical bands whose edges wave against each other, each one narrowing and widening into almond shapes. Cast in Lumina PMAG™ in Sapanca, Turkey.",
+    "meta": "Vertical bands whose edges wave against each other, each one narrowing and widening into almond shapes. Cast in Studio Luminant G1 — polymer-modified gypsum composite in Sapanca, Turkey.",
     "sections": [
      {
       "h": "The pattern",
@@ -395,6 +398,7 @@
   },
   {
    "slug": "fioritura",
+   "spec_code": "FI-60",
    "kind": "relief",
    "code": "004",
    "library": "004_iznik-cell03",
@@ -411,7 +415,7 @@
     "object_alt": "Fioritura paneli, yalama ışıkta",
     "strip_alt": "Fioritura panellerinden oluşan bir duvar şeridi, konsept",
     "title": "Fioritura: Osmanlı Çiçek Motifli Rölyef | Studio Luminant",
-    "meta": "Lale goncaları, rozetler ve tırtıllı yapraklar, kıvrılan dallarla bağlanır. Desen panel kenarlarında kesilmeden sürer. Lumina PMAG™ ile Sapanca'da dökülür.",
+    "meta": "Lale goncaları, rozetler ve tırtıllı yapraklar, kıvrılan dallarla bağlanır. Desen panel kenarlarında kesilmeden sürer. Studio Luminant G1 — polimer modifiye kompozit alçı ile Sapanca'da dökülür.",
     "sections": [
      {
       "h": "Desen",
@@ -458,7 +462,7 @@
     "object_alt": "Fioritura panel in raking light",
     "strip_alt": "Wall strip laid in Fioritura panels, concept",
     "title": "Fioritura: Ottoman Floral Relief Panel | Studio Luminant",
-    "meta": "Tulip buds, rosettes and serrated leaves linked by winding stems, running unbroken across the panel edges. Cast in Lumina PMAG™ in Sapanca, Turkey.",
+    "meta": "Tulip buds, rosettes and serrated leaves linked by winding stems, running unbroken across the panel edges. Cast in Studio Luminant G1 — polymer-modified gypsum composite in Sapanca, Turkey.",
     "sections": [
      {
       "h": "The pattern",
@@ -524,6 +528,7 @@
   },
   {
    "slug": "fugato",
+   "spec_code": "FG-60x40",
    "kind": "relief",
    "code": "093",
    "library": "093_cove-course",
@@ -541,7 +546,7 @@
     "object_cap": "Yalama ışık",
     "strip_alt": "Fugato plakalarıyla dizilmiş bir duvar, konsept",
     "title": "Fugato: Oluklu Plakalı Rölyef Duvar | Studio Luminant",
-    "meta": "Oluklar ve düz bantlardan bir profil, iki kalıba bölünmüş. 600 × 400 mm'lik plakalar kaydırmalı sıralarla dizilir. Lumina PMAG™ ile Sapanca'da dökülür.",
+    "meta": "Oluklar ve düz bantlardan bir profil, iki kalıba bölünmüş. 600 × 400 mm'lik plakalar kaydırmalı sıralarla dizilir. Studio Luminant G1 — polimer modifiye kompozit alçı ile Sapanca'da dökülür.",
     "sections": [
      {
       "h": "Desen",
@@ -596,7 +601,7 @@
     "object_cap": "Raking light",
     "strip_alt": "Wall laid in Fugato plates, concept",
     "title": "Fugato: Coved-Plate Relief Wall | Studio Luminant",
-    "meta": "A profile of coves and flat bands divided across two moulds. The 600 × 400 mm plates are laid in staggered courses. Cast in Lumina PMAG™ in Sapanca, Turkey.",
+    "meta": "A profile of coves and flat bands divided across two moulds. The 600 × 400 mm plates are laid in staggered courses. Cast in Studio Luminant G1 — polymer-modified gypsum composite in Sapanca, Turkey.",
     "sections": [
      {
       "h": "The pattern",
@@ -649,6 +654,7 @@
   {
    "poster_on_phone": true,
    "slug": "glissando",
+   "spec_code": "GL-60x120",
    "kind": "relief",
    "code": "042",
    "library": "042_drift-focus",
@@ -825,6 +831,7 @@
   },
   {
    "slug": "gruppetto",
+   "spec_code": "GR-40",
    "kind": "study",
    "library": "098_crest",
    "asset": "gruppetto",
@@ -838,7 +845,7 @@
     "depth": "30 mm",
     "story": "Tek bir yelpaze biçimi tasarladık; duvar boyunca uzun S eğrileri oluşturacak şekilde döşeniyor.",
     "title": "Gruppetto: Yelpaze Desenli Rölyef Paneli | Studio Luminant",
-    "meta": "Tek bir yelpaze biçimi tasarladık; duvar boyunca uzun S eğrileri oluşturacak şekilde döşeniyor. Studio Luminant Atölye Tasarımları'ndan, Lumina PMAG™ ile.",
+    "meta": "Tek bir yelpaze biçimi tasarladık; duvar boyunca uzun S eğrileri oluşturacak şekilde döşeniyor. Studio Luminant Atölye Tasarımları'ndan, G1 — polimer modifiye kompozit alçı ile.",
     "wall_alt": "Gruppetto, duvar çalışması",
     "wall_cap": "Gruppetto, duvar çalışması.",
     "card_alt": "Gruppetto, yüzeyin yakın planı",
@@ -863,7 +870,7 @@
     "depth": "30 mm",
     "story": "One fan-shaped form, designed by us and laid in long S-curves.",
     "title": "Gruppetto: Fan-Pattern Relief Wall Panel | Studio Luminant",
-    "meta": "One fan-shaped form, designed by us and laid in long S-curves. A Studio Luminant Studio Design, cast in Lumina PMAG™.",
+    "meta": "One fan-shaped form, designed by us and laid in long S-curves. A Studio Luminant Studio Design, cast in G1 — polymer-modified gypsum composite.",
     "wall_alt": "Gruppetto, wall study",
     "wall_cap": "Gruppetto, wall study.",
     "card_alt": "Gruppetto, close view of the surface",
@@ -933,6 +940,7 @@
   },
   {
    "slug": "hocket",
+   "spec_code": "HO-60",
    "kind": "relief",
    "code": "095",
    "library": "095_weave-twill-600",
@@ -948,7 +956,7 @@
     "object_alt": "Hocket paneli, yalama ışıkta",
     "strip_alt": "Hocket panellerinden oluşan bir duvar şeridi, konsept",
     "title": "Hocket: Dokuma Desenli Rölyef Duvar Paneli | Studio Luminant",
-    "meta": "Dalgalı yatay bantlar, dikey bantların üstünden ve altından geçerek örülür. 600 × 600 mm panel, Lumina PMAG™ ile Sapanca'da dökülür.",
+    "meta": "Dalgalı yatay bantlar, dikey bantların üstünden ve altından geçerek örülür. 600 × 600 mm panel, Studio Luminant G1 — polimer modifiye kompozit alçı ile Sapanca'da dökülür.",
     "sections": [
      {
       "h": "Desen",
@@ -995,7 +1003,7 @@
     "object_alt": "Hocket panel in raking light",
     "strip_alt": "Wall strip laid in Hocket panels, concept",
     "title": "Hocket: Woven Relief Wall Panel | Studio Luminant",
-    "meta": "Waving horizontal bands woven over and under straight upright ones. A 600 × 600 mm panel, cast in Lumina PMAG™ in Sapanca, Turkey.",
+    "meta": "Waving horizontal bands woven over and under straight upright ones. A 600 × 600 mm panel, cast in Studio Luminant G1 — polymer-modified gypsum composite in Sapanca, Turkey.",
     "sections": [
      {
       "h": "The pattern",
@@ -1061,6 +1069,7 @@
   },
   {
    "slug": "melisma",
+   "spec_code": "ME-20",
    "kind": "study",
    "library": "100_rotor",
    "asset": "melisma",
@@ -1074,7 +1083,7 @@
     "depth": "18 mm",
     "story": "İnce çizgilerden bir labirent kurduk ve onu duvar boyunca tek bir akıntı gibi akıttık.",
     "title": "Melisma: Labirent Desenli Rölyef Paneli | Studio Luminant",
-    "meta": "İnce çizgilerden bir labirent kurduk ve onu duvar boyunca tek bir akıntı gibi akıttık. Studio Luminant Atölye Tasarımları'ndan, Lumina PMAG™ ile.",
+    "meta": "İnce çizgilerden bir labirent kurduk ve onu duvar boyunca tek bir akıntı gibi akıttık. Studio Luminant Atölye Tasarımları'ndan, G1 — polimer modifiye kompozit alçı ile.",
     "wall_alt": "Melisma, duvar çalışması",
     "wall_cap": "Melisma, duvar çalışması.",
     "card_alt": "Melisma, yüzeyin yakın planı",
@@ -1099,7 +1108,7 @@
     "depth": "18 mm",
     "story": "A maze of fine lines that we let run the length of the wall as one current.",
     "title": "Melisma: Fine-Line Maze Relief Wall Panel | Studio Luminant",
-    "meta": "A maze of fine lines that we let run the length of the wall as one current. A Studio Luminant Studio Design, cast in Lumina PMAG™.",
+    "meta": "A maze of fine lines that we let run the length of the wall as one current. A Studio Luminant Studio Design, cast in G1 — polymer-modified gypsum composite.",
     "wall_alt": "Melisma, wall study",
     "wall_cap": "Melisma, wall study.",
     "card_alt": "Melisma, close view of the surface",
@@ -1217,6 +1226,7 @@
   },
   {
    "slug": "mezzavoce",
+   "spec_code": "MZ-120x60",
    "kind": "relief",
    "code": "094",
    "library": "094_pillow-r4c",
@@ -1233,7 +1243,7 @@
     "object_alt": "Mezzavoce paneli, yalama ışıkta",
     "strip_alt": "Mezzavoce panellerinden oluşan bir duvar şeridi, konsept",
     "title": "Mezzavoce: Yastık Hücreli Rölyef Paneli | Studio Luminant",
-    "meta": "Farklı büyüklükte hücrelerden düzensiz bir ağ; her hücre yuvarlak bir tepeye kabarır. Lumina PMAG™ ile Sapanca'da dökülür.",
+    "meta": "Farklı büyüklükte hücrelerden düzensiz bir ağ; her hücre yuvarlak bir tepeye kabarır. Studio Luminant G1 — polimer modifiye kompozit alçı ile Sapanca'da dökülür.",
     "sections": [
      {
       "h": "Desen",
@@ -1280,7 +1290,7 @@
     "object_alt": "Mezzavoce panel in raking light",
     "strip_alt": "Wall strip laid in Mezzavoce panels, concept",
     "title": "Mezzavoce: Cushioned-Cell Relief Panel | Studio Luminant",
-    "meta": "An irregular net of cells in many sizes, each swelling into a rounded crown. Cast in Lumina PMAG™ in Sapanca, Turkey.",
+    "meta": "An irregular net of cells in many sizes, each swelling into a rounded crown. Cast in Studio Luminant G1 — polymer-modified gypsum composite in Sapanca, Turkey.",
     "sections": [
      {
       "h": "The pattern",
@@ -1346,6 +1356,7 @@
   },
   {
    "slug": "ricercar",
+   "spec_code": "RI-60",
    "kind": "relief",
    "code": "031",
    "library": "031_gothic",
@@ -1523,6 +1534,7 @@
   },
   {
    "slug": "rondeau",
+   "spec_code": "RO-20",
    "kind": "study",
    "library": "101_dish",
    "asset": "rondeau",
@@ -1536,7 +1548,7 @@
     "depth": "18 mm",
     "story": "Yuvarlak tek bir form çizdik; duvarda bir alan olarak döşeniyor.",
     "title": "Rondeau: Yuvarlak Formlu Rölyef Paneli | Studio Luminant",
-    "meta": "Yuvarlak tek bir form çizdik; duvarda bir alan olarak döşeniyor. Studio Luminant Atölye Tasarımları'ndan, Lumina PMAG™ ile.",
+    "meta": "Yuvarlak tek bir form çizdik; duvarda bir alan olarak döşeniyor. Studio Luminant Atölye Tasarımları'ndan, G1 — polimer modifiye kompozit alçı ile.",
     "wall_alt": "Rondeau, duvar çalışması",
     "wall_cap": "Rondeau, duvar çalışması.",
     "card_alt": "Rondeau, yüzeyin yakın planı",
@@ -1561,7 +1573,7 @@
     "depth": "18 mm",
     "story": "One round form, drawn once and laid as a field.",
     "title": "Rondeau: Round-Form Relief Wall Panel | Studio Luminant",
-    "meta": "One round form, drawn once and laid as a field. A Studio Luminant Studio Design, cast in Lumina PMAG™.",
+    "meta": "One round form, drawn once and laid as a field. A Studio Luminant Studio Design, cast in G1 — polymer-modified gypsum composite.",
     "wall_alt": "Rondeau, wall study",
     "wall_cap": "Rondeau, wall study.",
     "card_alt": "Rondeau, close view of the surface",
@@ -1676,6 +1688,7 @@
   },
   {
    "slug": "sonado",
+   "spec_code": "SO-60",
    "kind": "relief",
    "code": "092",
    "library": "092_pleat-sway",
@@ -1989,7 +2002,7 @@
     "size": "200 × 200 mm (blok)",
     "story": "Her biri eğik bir açıklık taşıyan bloklardan, elle dizilmiş gibi okunan bir duvar çizdik.",
     "title": "Hemiola: Eğik Açıklıklı Rölyef Blokları | Studio Luminant",
-    "meta": "Her biri eğik bir açıklık taşıyan bloklardan, elle dizilmiş gibi okunan bir duvar çizdik. Studio Luminant Atölye Tasarımları'ndan, Lumina PMAG™ ile.",
+    "meta": "Her biri eğik bir açıklık taşıyan bloklardan, elle dizilmiş gibi okunan bir duvar çizdik. Studio Luminant Atölye Tasarımları'ndan, G1 — polimer modifiye kompozit alçı ile.",
     "wall_alt": "Hemiola, duvar çalışması, 1,5 mm derz",
     "wall_cap": "Hemiola, duvar çalışması, 1,5 mm derz.",
     "card_alt": "Hemiola, blokların 1,5 mm derzle yan yana dizildiği yakın plan",
@@ -2013,7 +2026,7 @@
     "size": "200 × 200 mm (block)",
     "story": "A wall of blocks, each with an opening turned off square, drawn to read as hand-set.",
     "title": "Hemiola: Skewed-Opening Block Relief Wall | Studio Luminant",
-    "meta": "A wall of blocks, each with an opening turned off square, drawn to read as hand-set. A Studio Luminant Studio Design, cast in Lumina PMAG™.",
+    "meta": "A wall of blocks, each with an opening turned off square, drawn to read as hand-set. A Studio Luminant Studio Design, cast in G1 — polymer-modified gypsum composite.",
     "wall_alt": "Hemiola, wall study, 1.5 mm joint",
     "wall_cap": "Hemiola, wall study, 1.5 mm joint.",
     "card_alt": "Hemiola, close view of the blocks laid together with a 1.5 mm joint",

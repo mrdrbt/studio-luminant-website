@@ -155,8 +155,8 @@ var _pmag = _S.pmag || {};
 var _F = _S.fmt || {};
 const studioMaterials = [{
   id: "pmag",
-  name: "Lumina PMAG™",
-  fullName: "Polymer Modified Composite Gypsum",
+  name: "G1",
+  fullName: "Polymer-Modified Gypsum Composite",
   tagline: "Interior architectural relief panels for high-specification interiors",
   domain: "Interior",
   application: "Feature walls, column wraps, counter and desk fronts, accent surfaces, reception areas, corridor accent walls",
@@ -1102,7 +1102,7 @@ function MaterialGuide() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "mg-eyebrow",
     style: { marginBottom: 28 }
-  }, "Lumina PMAG\u2122"), /*#__PURE__*/React.createElement("h2", {
+  }, "mineral cast · G1"), /*#__PURE__*/React.createElement("h2", {
     style: {
       fontFamily: "'Cormorant Garamond',serif",
       fontSize: isMobile ? 36 : 52,
@@ -1121,7 +1121,7 @@ function MaterialGuide() {
       margin: 0,
       maxWidth: 520
     }
-  }, "Lumina PMAG™ for interior architectural surfaces.")), /*#__PURE__*/React.createElement("div", {
+  }, "G1 for interior architectural surfaces.")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexWrap: "wrap",

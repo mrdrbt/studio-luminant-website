@@ -50,8 +50,8 @@ UI = {
            "cta": "Duvar yerleşimi isteyin", "price": "Duvarınız için fiyat isteyin", "contact": "iletisim.htm", "bespoke": "Özel Üretim", "bespoke_href": "surec.htm",
            "wa": "WhatsApp’tan sorun", "wa_msg": "Merhaba, sitenizde {name} tasarımını gördüm. Bir sorum var:",
            "spec": {"minimum": "Minimum sipariş", "size": "Ölçü", "depth": "Rölyef", "layout": "Kurgu", "material": "Malzeme", "finish": "Yüzey",
-                    "fixing": "Montaj", "lead": "Teslim", "joint": "Derz"},
-           "material": "Lumina PMAG™ (polimer modifiye kompozit alçı)", "finish": "Boyaya hazır", "joint": "1,5 mm",
+                    "fixing": "Montaj", "lead": "Teslim", "joint": "Derz", "code": "Kod"},
+           "material": "Studio Luminant G1 — polimer modifiye kompozit alçı", "finish": "Boyaya hazır", "joint": "1,5 mm",
            "finish_term": "artizan finish", "finish_href": "kaynaklar-yuzey-kaplamalari.htm",
            "fixing": "Polimer yapıştırıcıyla", "fixing_ledger": "Polimer yapıştırıcı ve alt taşıyıcıyla", "fixing_project": "Her proje için montaj çiziminde belirlenir",
     "fix_clause": "ve duvara polimer yapıştırıcıyla, metal dikme ve alçıpan duvarlarda ise ray sistemiyle sabitlenir.", "fix_project": "ve sabitlenmesi her proje için montaj çiziminde belirlenir.",
@@ -61,7 +61,7 @@ UI = {
            "use_h": "Nerede kullanılır", "use_id": "nerede-kullanilir", "faq_h": "Sık sorulan sorular", "faq_id": "sorular",
            "use_finish": "Parçalar boyaya hazır teslim edilir; yüzey yerinde mekânın rengine boyanabilir.",
            "faq_lead_q": "{name} ne kadar sürede teslim edilir, duvara nasıl sabitlenir?",
-           "faq_lead_a": "Teslim süresi, 50 m²'ye kadar olan siparişlerde sözleşme ve peşinattan sonra 4 haftadır; daha büyük siparişlerde tarih teklifte belirtilir. Teslim şekli Sapanca'da fabrika teslimidir (EXW). Parçalar Lumina PMAG™ — Polimer Modifiye Kompozit Alçı ile elde dökülür ve duvara polimer yapıştırıcıyla, metal dikme ve alçıpan duvarlarda ise ray sistemiyle sabitlenir. Bir kolonu saran, köşeyi dönen ya da kavisli bir duvarı izleyen parçalar ise aynı motifle Özel Üretim olarak dökülür; böyle bir duvar Özel Üretim takvimini izler.",
+           "faq_lead_a": "Teslim süresi, 50 m²'ye kadar olan siparişlerde sözleşme ve peşinattan sonra 4 haftadır; daha büyük siparişlerde tarih teklifte belirtilir. Teslim şekli Sapanca'da fabrika teslimidir (EXW). Parçalar Studio Luminant G1 — polimer modifiye kompozit alçı ile elde dökülür ve duvara polimer yapıştırıcıyla, metal dikme ve alçıpan duvarlarda ise ray sistemiyle sabitlenir. Bir kolonu saran, köşeyi dönen ya da kavisli bir duvarı izleyen parçalar ise aynı motifle Özel Üretim olarak dökülür; böyle bir duvar Özel Üretim takvimini izler.",
            "obj_cap": "Tek panel, yalama ışık", "strip_cap": "Duvar şeridi",
            "close_h": "Yakından", "drawing_h": "Çizim", "room_h": "Bir mekânda", "moulds_h": "Kalıplar",
            "moulds_p": "Duvar, bu kalıplardan dökülen parçalarla kurulur; harfler çizimdeki dizilişle eşleşir, düz parça rölyefsizdir.",
@@ -85,7 +85,7 @@ UI = {
                          "Hesap tek renk, mat bir yüzey varsayar. Boyanın rengi ve mekândaki diğer ışık kaynakları gördüğünüzü değiştirir."),
            "tray_list_h2": "Tasarımlar",
            "idx_title": "Rölyef Duvar Dekoru: Atölye Tasarımları | Studio Luminant",
-           "idx_meta": "Rölyef duvar dekoru ve panel modelleri: Studio Luminant'ın çizdiği tasarımlar. Her birini duvarda ve çizimiyle inceleyin; Lumina PMAG™ ile Sapanca'da dökülür.",
+           "idx_meta": "Rölyef duvar dekoru ve panel modelleri: Studio Luminant'ın çizdiği tasarımlar. Her birini duvarda ve çizimiyle inceleyin; G1 — polimer modifiye kompozit alçı ile Sapanca'da dökülür.",
            "idx_h1": "Bizim çizdiğimiz <em>rölyefler.</em>",
            "idx_lede": "Her tasarımı kendi sayfasında duvarda ve çizimiyle inceleyin. Kalıp siparişinizle hazırlanır; dökümden önce ana modeli siz onaylarsınız.",
            "idx_door": "Duvar sizin çiziminizle başlıyorsa bu Özel Üretim’dir: nasıl çizdiyseniz, öyle dökeriz.",
@@ -99,8 +99,8 @@ UI = {
            "cta": "Request a wall layout", "price": "Request a price for your wall", "contact": "contact.htm", "bespoke": "Bespoke", "bespoke_href": "process.htm",
            "wa": "Ask on WhatsApp", "wa_msg": "Hello, I saw {name} on your website and have a question:",
            "spec": {"minimum": "Minimum order", "size": "Size", "depth": "Relief", "layout": "Layout", "material": "Material", "finish": "Surface",
-                    "fixing": "Fixing", "lead": "Lead time", "joint": "Joint"},
-           "material": "Lumina PMAG™ (polymer-modified composite gypsum)", "finish": "Paint-ready", "joint": "1.5 mm",
+                    "fixing": "Fixing", "lead": "Lead time", "joint": "Joint", "code": "Code"},
+           "material": "Studio Luminant G1 — polymer-modified gypsum composite", "finish": "Paint-ready", "joint": "1.5 mm",
            "finish_term": "artisan finish", "finish_href": "resources-finishes.htm",
            "fixing": "Polymer adhesive", "fixing_ledger": "Polymer adhesive + bottom ledger", "fixing_project": "Set in the installation drawing for each project",
     "fix_clause": "and fixed to the wall with a polymer adhesive, or with a rail system on metal stud and plasterboard walls.", "fix_project": "and their fixing is set in the installation drawing for each project.",
@@ -110,7 +110,7 @@ UI = {
            "use_h": "Where it works", "use_id": "where-it-works", "faq_h": "Frequently asked questions", "faq_id": "questions",
            "use_finish": "Pieces come paint-ready and can be painted on site to match the room.",
            "faq_lead_q": "What is the lead time for {name}, and how is it fixed?",
-           "faq_lead_a": "Lead time is 4 weeks after contract and advance for orders up to 50 m²; for larger orders the quote sets the date. Delivery is ex-works Sapanca (EXW). Pieces are hand-cast in Lumina PMAG™ — Polymer Modified Composite Gypsum and fixed to the wall with a polymer adhesive, or with a rail system on metal stud and plasterboard walls. Pieces that wrap a column, turn a corner or follow a curved wall are cast as Bespoke, in the same motif.",
+           "faq_lead_a": "Lead time is 4 weeks after contract and advance for orders up to 50 m²; for larger orders the quote sets the date. Delivery is ex-works Sapanca (EXW). Pieces are hand-cast in Studio Luminant G1 — polymer-modified gypsum composite and fixed to the wall with a polymer adhesive, or with a rail system on metal stud and plasterboard walls. Pieces that wrap a column, turn a corner or follow a curved wall are cast as Bespoke, in the same motif.",
            "obj_cap": "Single panel, raking light", "strip_cap": "Wall strip",
            "close_h": "Close up", "drawing_h": "The drawing", "room_h": "In a room", "moulds_h": "The moulds",
            "moulds_p": "The wall is laid from pieces cast in these moulds; the letters match the lay in the drawing, and the plain piece carries no relief.",
@@ -134,7 +134,7 @@ UI = {
                          "The calculation assumes one matte tone. The paint colour and the other light sources in a room will change what you see."),
            "tray_list_h2": "The designs",
            "idx_title": "Studio Designs: Relief Wall Panels | Studio Luminant",
-           "idx_meta": "Relief wall designs drawn by Studio Luminant. See each one on its own page, on the wall and in its drawing; cast in Lumina PMAG™ in Sapanca, Turkey.",
+           "idx_meta": "Relief wall designs drawn by Studio Luminant. See each one on its own page, on the wall and in its drawing; cast in G1 — polymer-modified gypsum composite in Sapanca, Turkey.",
            "idx_h1": "Relief we have <em>drawn.</em>",
            "idx_lede": "See each design on its own page: on the wall and in its drawing. The mould is made for your order, and you approve the master before anything is cast.",
            "idx_door": "If the wall starts from your drawing, that is Bespoke: we cast it the way you drew it.",
@@ -284,10 +284,16 @@ def lead_answer(d, u):
     return base + u["min_faq"].format(min=min_m2(d, u)) + extra
 
 
+def code_row(d):
+    """The design code (Fugato FG-60x40) as the first spec row, for a design that carries one."""
+    return [("code", d["spec_code"])] if d.get("spec_code") else []
+
+
 def study_spec(d, c, u):
     """Material, surface, fixing and lead time; the joint row only for a design that declares one ("joint": true, Hemiola's gapped blocks) --
     walls render seamless by default (Burak 2026-10-30)."""
-    rows = [(k, c[k]) for k in ("size", "depth") if c.get(k)]
+    rows = code_row(d)
+    rows += [(k, c[k]) for k in ("size", "depth") if c.get(k)]
     rows += [("material", u["material"]), ("finish", u["finish"]), ("fixing", fixing_of(d, u)), ("lead", u["lead"]), ("minimum", min_of(d, u))]
     return rows + [("joint", u["joint"])] if d.get("joint") else rows
 
@@ -599,7 +605,7 @@ def relief_page(data, d, lang, figs):
     extra = poster_preload(rel, pw, poster_sizes(d, pw, ph, 44))
     hero_attrs = f'width="{pw}" height="{ph}" fetchpriority="high" alt="{esc(c["alt"])}"'
     # a page's own "fixing" line (Fugato TR names the rail system, 2026-12-09) wins here; its share page keeps the template line
-    spec = spec_html([("size", c["size"]), ("depth", c["depth"]), ("layout", c["layout"]),
+    spec = spec_html(code_row(d) + [("size", c["size"]), ("depth", c["depth"]), ("layout", c["layout"]),
                       ("material", u["material"]), ("finish", u["finish"]), ("fixing", c.get("fixing") or fixing_of(d, u)), ("lead", u["lead"]),
                       ("minimum", min_of(d, u))], u)
     fig = {}
@@ -889,7 +895,7 @@ def relief_share_page(d, lang, figs):
     man = json.loads((SITE / "assets" / "relief" / d["asset"] / "manifest.json").read_text(encoding="utf-8"))
     pw, ph = man["poster"]
     field = " shr-relief--field" if d["layout"] == "field" else ""
-    spec = spec_html([("size", c["size"]), ("depth", c["depth"]), ("layout", c["layout"]),
+    spec = spec_html(code_row(d) + [("size", c["size"]), ("depth", c["depth"]), ("layout", c["layout"]),
                       ("material", u["material"]), ("finish", u["finish"]), ("fixing", fixing_of(d, u)), ("lead", u["lead"]), ("minimum", min_of(d, u))], u)
     strip = ""
     if "strip" in figs and c["strip_alt"]:
