@@ -1,5 +1,5 @@
 {
-  "source": "fugato_ad_3600x2400_heightmap.png",
+  "source": "heightmap.png",
   "panelWmm": 3600.0,
   "panelHmm": 2400.0,
   "reliefMm": 40.0,
@@ -10,7 +10,7 @@
     1,
     1
   ],
-  "wall": "#DFD8CA",
+  "wall": "#D1CCC1",
   "poster": [
     1680,
     1186
@@ -30,23 +30,33 @@
     "poster-1680.jpg"
   ],
   "heightBits": 8,
+  "pitchMm": 289.6,
   "shade": {
     "albedo": [
-      233,
       226,
-      211
+      220,
+      208
     ],
-    "albedoVar": 0.035,
-    "ambient": 0.08,
+    "albedoVar": 0.0,
+    "ambient": 0.65,
     "bounce": 0.1,
-    "flatLevel": 1.0,
+    "flatLevel": 0.955,
     "shoulder": 0.85,
-    "spec": 0.05,
+    "spec": 0.0,
     "specPow": 6.0,
-    "shadowStrength": 0.7,
-    "penumbraDeg": 4.0,
+    "shadowStrength": 0.9,
+    "penumbraDeg": 8.832,
+    "penumbraFrac": 0.45,
     "stepPow": 1.6,
-    "azDefault": 125.0,
-    "elDefault": 16.0
+    "azDefault": 135.0,
+    "elDefault": 55.2,
+    "shadowCols": 3,
+    "shadowRows": 4,
+    "shadowJitter": 1,
+    "shadowBlur": 0.3333,
+    "shadowSteps": 12,
+    "lightSize": 1.0,
+    "shadowAa": 0.06,
+    "shadowMinEl": 0.45
   }
 }

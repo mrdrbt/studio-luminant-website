@@ -185,7 +185,8 @@ def render_window(h16, src, span, win, az, el, px_per_mm):
     side = round(WINDOW_MM / mm_per_px)
     win_px = (round(win[0] / mm_per_px), round(win[1] / mm_per_px))
     if src["wrap"]:  # keep only as much of the repeat as the longest shadow can reach
-        pad = int(np.ceil(src["relief_mm"] / np.tan(np.radians(el)) / mm_per_px)) + 2
+        reach = rb.SHADE["shadowMinEl"] if rb.SHADE.get("shadowCols") else max(1 - rb.SHADE["penumbraFrac"], 0.3)  # lowest key sample / penumbra end
+        pad = int(np.ceil(src["relief_mm"] / (np.tan(reach * np.radians(el)) if rb.SHADE.get("shadowCols") else reach * np.tan(np.radians(el))) / mm_per_px)) + 2
         norm, h01 = around_window(normal, win_px, side, pad), around_window(h01, win_px, side, pad)
         org = (pad, pad)
     else:
@@ -225,7 +226,7 @@ def main():
         if a.only and slug not in a.only:
             designs[slug] = manifest_entry(src, span, win, textures_on_disk(enc, span))
             continue
-        h16 = rb.read_hm16(src["hm"])
+        h16 = rb.soften(rb.read_hm16(src["hm"]), src["wrap"])  # 1-texel low-pass: see relief_bake.soften
         slug_dir = a.out / slug
         slug_dir.mkdir(parents=True, exist_ok=True)
         files = textures_on_disk(enc, span) if a.posters_only else bake_textures(h16, src, enc, span, slug_dir)

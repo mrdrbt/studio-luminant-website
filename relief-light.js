@@ -52,7 +52,17 @@
     'uniform float uTanEl, uTanPen, uExposure, uDepth, uStrength, uStepPow;',
     'uniform float uAmbient, uBounce, uShoulder, uSpec, uSpecPow, uAlbedoVar;',
     'uniform int uSteps, uField;  // uField = 1: the relief repeats across the whole canvas (no wall)',
+    '// area-light key: uCols azimuth columns (a march each), uRows elevations per column (shared fetch); 0 cols = single ray.',
+    '// The samples are the cells of a uLSz rectangle at uLP; uJit moves each pixel\'s samples inside their cells by interleaved gradient noise.',
+    'uniform int uCols, uRows, uJit;',
+    'uniform vec3 uLP, uLF;',
+    'uniform vec2 uLE, uLSz;',
+    'uniform float uMinTan, uAa, uBlurW;',
+    '// uPass 0: one pass. 1: the shadow term alone into uShadow. 2: shading with the 3 x 3 tent of uShadow ([w,1-2w,w] each way).',
+    'uniform int uPass;',
+    'uniform sampler2D uShadow;',
     'out vec4 outColor;',
+    'float ign(vec2 p){return fract(52.9829189*fract(dot(p,vec2(0.06711056,0.00583715))));}',
     'bool onPanel(vec2 q){return q.x>=0.0&&q.y>=0.0&&q.x<=1.0&&q.y<=1.0;}',
     'void main(){',
     '  vec2 fc=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y);',
@@ -68,14 +78,60 @@
     '    h0=uBaseMm+hv.r*relief; av=hv.g*2.0-1.0;',
     '  }',
     '  // soft self + cast shadow: march toward the light only over the stretch that crosses the panel',
+    '  float s=1.0;',
+    '  float bias=relief*(1.5/255.0);  // 1.5 steps of the 8-bit height: a neighbour one step higher is not a blocker (acne on the tallest forms)',
+    '  if(uPass==2){',
+    '    ivec2 ip=ivec2(gl_FragCoord.xy), hi=textureSize(uShadow,0)-1;',
+    '    float acc=0.0;',
+    '    for(int dy=-1;dy<=1;dy++) for(int dx=-1;dx<=1;dx++)',
+    '      acc+=texelFetch(uShadow,clamp(ip+ivec2(dx,dy),ivec2(0),hi),0).r*(dx==0?1.0-2.0*uBlurW:uBlurW)*(dy==0?1.0-2.0*uBlurW:uBlurW);',
+    '    s=acc;',
+    '  } else if(uCols>0){',
+    '    float acc=0.0;',
+    '    vec2 px=floor(gl_FragCoord.xy);',
+    '    float n1=uJit>0?ign(px):0.5, n2=uJit>0?ign(px.yx):0.5;',
+    '    for(int c=0;c<4;c++){',
+    '      if(c>=uCols) break;',
+    '      float u=((float(c)+(uJit>0?fract(n1+float(c)*0.7548776662):0.5))/float(uCols)-0.5)*uLSz.x;',
+    '      vec2 dxy=uLP.xy+u*uLE;',
+    '      vec2 dc=vec2(dxy.x,-dxy.y)/max(length(dxy),1e-6)/uPanelMm;',
+    '      vec4 te=vec4(1.0); float tmn=1e9;',
+    '      for(int j=0;j<4;j++){',
+    '        if(j>=uRows) break;',
+    '        float v=((float(j)+(uJit>0?fract(n2+float(j+4*c)*0.5698402910):0.5))/float(uRows)-0.5)*uLSz.y;',
+    '        vec3 d=vec3(dxy,uLP.z)+v*uLF;',
+    '        te[j]=max(d.z/max(length(d.xy),1e-6),uMinTan); tmn=min(tmn,te[j]);',
+    '      }',
+    '      float tMaxC=max((uBaseMm+relief-h0)/max(tmn,0.05),1e-3);',
+    '      vec2 invc=1.0/(abs(dc)+1e-12)*sign(dc+1e-12);',
+    '      vec2 tac=(vec2(0.0)-uv)*invc, tbc=(vec2(1.0)-uv)*invc;',
+    '      vec2 tnc=min(tac,tbc), tfc=max(tac,tbc);',
+    '      float tInC=field?0.0:max(max(tnc.x,tnc.y),0.0), tEndC=field?tMaxC:min(min(tfc.x,tfc.y),tMaxC);',
+    '      vec4 v=vec4(1.0,uRows>1?1.0:0.0,uRows>2?1.0:0.0,uRows>3?1.0:0.0);',
+    '      if(tInC<tEndC){',
+    '        float fs=float(uSteps);',
+    '        for(int i=0;i<64;i++){',
+    '          if(i>=uSteps) break;',
+    '          float t=tInC+(tEndC-tInC)*pow((float(i)+1.0)/fs,uStepPow);',
+    '          vec2 q=uv+dc*t;',
+    '          if(!field&&!onPanel(q)) continue;',
+    '          float hs=uBaseMm+textureLod(uHeight,q,0.0).r*relief;',
+    '          v=min(v,(h0+t*te-hs+bias)/(t*uAa*te));',
+    '          if(max(max(v.x,v.y),max(v.z,v.w))<=0.0) break;',
+    '        }',
+    '      }',
+    '      v=clamp(v,0.0,1.0);',
+    '      acc+=v.x+v.y+v.z+v.w;',
+    '    }',
+    '    s=acc/float(uCols*uRows);',
+    '    if(uPass==1){ outColor=vec4(s,0.0,0.0,1.0); return; }',
+    '  } else {',
     '  vec2 d=vec2(uDir.x,-uDir.y)/uPanelMm;',
-    '  float tMax=max((uBaseMm+relief-h0)/uTanEl,1e-3);',
+    '  float tMax=max((uBaseMm+relief-h0)/max(uTanEl-uTanPen,0.3*uTanEl),1e-3);  // to where the penumbra ends',
     '  vec2 inv=1.0/(abs(d)+1e-12)*sign(d+1e-12);',
     '  vec2 ta=(vec2(0.0)-uv)*inv, tb=(vec2(1.0)-uv)*inv;',
     '  vec2 tn=min(ta,tb), tf=max(ta,tb);',
     '  float tIn=field?0.0:max(max(tn.x,tn.y),0.0), tEnd=field?tMax:min(min(tf.x,tf.y),tMax);',
-    '  float s=1.0;',
-    '  float bias=relief*(1.5/255.0);  // 1.5 steps of the 8-bit height: a neighbour one step higher is not a blocker (acne on the tallest forms)',
     '  if(tIn<tEnd){',
     '    float fs=float(uSteps);',
     '    for(int i=0;i<64;i++){',
@@ -89,6 +145,7 @@
     '    }',
     '  }',
     '  s=clamp(s,0.0,1.0); s=s*s*(3.0-2.0*s);',
+    '  }',
     '  float sh=1.0-uStrength*(1.0-s);',
     '  float ndl=max(dot(N,uL),0.0);',
     '  vec3 H=normalize(uL+vec3(0.0,0.0,1.0));',
@@ -99,6 +156,17 @@
     '  outColor=vec4(clamp(uAlbedo*(1.0+uAlbedoVar*av)*y,0.0,1.0),1.0);',
     '}'
   ].join('\n');
+
+  // Area-light key (the same maths as soft_shadow() in tools/relief_bake.py): a rectangle 1.2 x 0.7 at 1.25 from the aim
+  // (51 x 31 deg, the Blender key), cols x rows cells; the shader places one sample in each cell (jittered per pixel).
+  // Sets the rectangle's centre uLP, its across / along axes uLE / uLF and the lowest elevation kept (minEl x el).
+  function lightFrame(gl, U, az, el, S) {
+    var ce = Math.cos(el), se = Math.sin(el), D = 1.25;
+    gl.uniform3f(U.uLP, D * ce * Math.cos(az), D * ce * Math.sin(az), D * se);
+    gl.uniform2f(U.uLE, -Math.sin(az), Math.cos(az));
+    gl.uniform3f(U.uLF, -se * Math.cos(az), -se * Math.sin(az), ce);
+    gl.uniform1f(U.uMinTan, Math.tan(S.shadowMinEl * el));
+  }
 
   function clamp01(v) { return Math.min(1, Math.max(0, v)); }
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -192,6 +260,7 @@
     var drawn = { az: NaN, el: NaN };
     var panel = { x: 0, y: 0, w: 1, h: 1 };
     var steps = FINE ? 40 : 24;
+    var soft = null, shadowFbo = null, shadowTex = null, shadowW = 0, shadowH = 0;
     var maxDpr = FINE ? 1.5 : 1.25;
 
     function layout() {
@@ -226,7 +295,35 @@
       gl.uniform2f(U.uDir, Math.cos(az), Math.sin(az));
       gl.uniform3f(U.uL, ce * Math.cos(az), ce * Math.sin(az), Math.sin(elv));
       gl.uniform1f(U.uTanEl, Math.tan(elv));
+      gl.uniform1f(U.uTanPen, S.penumbraFrac ? S.penumbraFrac * Math.tan(elv) : Math.tan(S.penumbraDeg * DEG));  // edge blur = a fixed fraction of the shadow length at any light
       gl.uniform1f(U.uExposure, S.flatLevel / (S.ambient + Math.sin(elv)));
+      if (soft) lightFrame(gl, U, az, elv, S);
+      var bw = soft && S.shadowBlur ? S.shadowBlur : 0;   // the tent's weight: shadowBlur, in canvas pixels
+      gl.uniform1f(U.uBlurW, bw);
+      if (soft && bw > 0) {
+        // two passes: the shadow term into a canvas-sized texture, then the shading with its blurred read
+        if (shadowW !== canvas.width || shadowH !== canvas.height) {
+          if (!shadowTex) { shadowTex = gl.createTexture(); shadowFbo = gl.createFramebuffer(); }
+          gl.activeTexture(gl.TEXTURE2);
+          gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+          gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, canvas.width, canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+          gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+          gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
+          gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, shadowTex, 0);
+          shadowW = canvas.width; shadowH = canvas.height;
+        }
+        gl.activeTexture(gl.TEXTURE2);
+        gl.bindTexture(gl.TEXTURE_2D, null);   // not sampled while it is the render target (a feedback loop fails the draw)
+        gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFbo);
+        gl.uniform1i(U.uPass, 1);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+        gl.bindTexture(gl.TEXTURE_2D, shadowTex);
+        gl.uniform1i(U.uPass, 2);
+      } else gl.uniform1i(U.uPass, 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       drawn.az = L.az; drawn.el = L.el; dirty = false; state.frames++;
     }
@@ -241,7 +338,6 @@
       gl.uniform1f(U.uBaseMm, M.baseMm);
       gl.uniform1f(U.uReliefMm, M.reliefMm);
       gl.uniform3f(U.uAlbedo, S.albedo[0] / 255, S.albedo[1] / 255, S.albedo[2] / 255);
-      gl.uniform1f(U.uTanPen, Math.tan(S.penumbraDeg * DEG));
       gl.uniform1f(U.uDepth, CFG.depthScale);
       gl.uniform1f(U.uStrength, S.shadowStrength);
       gl.uniform1f(U.uStepPow, S.stepPow);
@@ -251,7 +347,16 @@
       gl.uniform1f(U.uSpec, S.spec);
       gl.uniform1f(U.uSpecPow, S.specPow);
       gl.uniform1f(U.uAlbedoVar, S.albedoVar);
-      gl.uniform1i(U.uSteps, steps);
+      // area-light shadow when the manifest carries it (shadowCols); the steps are per column, 2/3 of them on touch devices
+      soft = S.shadowCols > 0 ? S : null;
+      gl.uniform1i(U.uCols, soft ? Math.min(4, S.shadowCols) : 0);
+      gl.uniform1i(U.uRows, soft ? Math.min(4, S.shadowRows) : 0);
+      gl.uniform1f(U.uAa, soft ? S.shadowAa : 1);
+      gl.uniform1i(U.uJit, soft && S.shadowJitter ? 1 : 0);
+      gl.uniform2f(U.uLSz, 1.2 * S.lightSize, 0.7 * S.lightSize);
+      gl.uniform1i(U.uShadow, 2);
+      gl.uniform1i(U.uPass, 0);
+      gl.uniform1i(U.uSteps, soft ? (FINE ? S.shadowSteps : Math.round(S.shadowSteps * 2 / 3)) : steps);
     }
 
     function scrollProgress() {
